@@ -66,6 +66,10 @@ function validateRegistration(body) {
   if (data.nome.length < 3) errors.push('nome');
   if (!isValidDate(data.nascimento)) errors.push('nascimento');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.push('email');
+  // "Confirme seu e-mail" (sent by the public form; the admin form doesn't send it).
+  if (typeof b.emailConfirmacao === 'string' && str(b.emailConfirmacao, 160).toLowerCase() !== data.email) {
+    errors.push('emailConfirmacao');
+  }
   if (!isValidCPF(data.cpf)) errors.push('cpf');
   if (data.cidade.length < 2) errors.push('cidade');
   if (!PERCURSOS.includes(data.percurso)) errors.push('percurso');
