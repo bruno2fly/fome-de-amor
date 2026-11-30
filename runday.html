@@ -236,7 +236,7 @@
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem;
       margin-bottom: 1.1rem;
     }
-    .reg-field { display: grid; gap: .45rem; }
+    .reg-field { display: grid; gap: .45rem; align-content: start; }
     .reg-field.full { grid-column: 1 / -1; }
     .reg-field label {
       font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: rgba(255,255,255,.75);
@@ -476,15 +476,20 @@
           <input type="date" id="f-nascimento" name="nascimento" required />
           <span class="field-error">Informe sua data de nascimento.</span>
         </div>
-        <div class="reg-field" data-field="email">
-          <label for="f-email">E-mail</label>
-          <input type="email" id="f-email" name="email" placeholder="seu@email.com" required />
-          <span class="field-error">Informe um e-mail válido.</span>
-        </div>
         <div class="reg-field" data-field="cpf">
           <label for="f-cpf">CPF</label>
           <input type="text" id="f-cpf" name="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" required />
           <span class="field-error">Informe um CPF válido.</span>
+        </div>
+        <div class="reg-field" data-field="email">
+          <label for="f-email">E-mail</label>
+          <input type="email" id="f-email" name="email" placeholder="seu@email.com" autocomplete="email" required />
+          <span class="field-error">Informe um e-mail válido.</span>
+        </div>
+        <div class="reg-field" data-field="emailConfirmacao">
+          <label for="f-email2">Confirme seu e-mail</label>
+          <input type="email" id="f-email2" name="emailConfirmacao" placeholder="Digite o e-mail novamente" autocomplete="off" required />
+          <span class="field-error">Os e-mails não são iguais. Confira e digite novamente.</span>
         </div>
         <div class="reg-field" data-field="cidade">
           <label for="f-cidade">Cidade</label>
@@ -671,7 +676,25 @@
       codeInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(codeTimer); checkCode(); } });
       document.getElementById('codeApply').addEventListener('click', function () { clearTimeout(codeTimer); checkCode(); });
 
-      // Link from an assessoria: /runday?assessoria=CODE (or ?codigo=CODE) pre-fills and applies the code.
+      // "Confirme seu e-mail": must be typed again (no paste, so a typo isn't copied).
+      (function () {
+        var e1 = document.getElementById('f-email'), e2 = document.getElementById('f-email2');
+        var field = document.querySelector('[data-field="emailConfirmacao"]');
+        function check() {
+          var a = e1.value.trim().toLowerCase(), b = e2.value.trim().toLowerCase();
+          if (b && a.indexOf(b) !== 0) field.classList.add('has-error'); // already diverging while typing
+          else if (b === a || !b) field.classList.remove('has-error');
+        }
+        e2.addEventListener('input', check);
+        e2.addEventListener('blur', function () {
+          var a = e1.value.trim().toLowerCase(), b = e2.value.trim().toLowerCase();
+          field.classList.toggle('has-error', Boolean(b) && a !== b);
+        });
+        e1.addEventListener('input', function () { if (e2.value) check(); });
+        ['paste', 'drop'].forEach(function (ev) { e2.addEventListener(ev, function (e) { e.preventDefault(); }); });
+      })();
+
+            // Link from an assessoria: /runday?assessoria=CODE (or ?codigo=CODE) pre-fills and applies the code.
       (function () {
         var params = new URLSearchParams(window.location.search);
         var fromLink = params.get('assessoria') || params.get('codigo');
@@ -768,6 +791,11 @@
         setFieldError(document.querySelector('[data-field="email"]'), !emailOk);
         if (!emailOk) valid = false;
 
+        var email2 = document.getElementById('f-email2').value.trim();
+        var emailsMatch = email2.toLowerCase() === email.toLowerCase();
+        setFieldError(document.querySelector('[data-field="emailConfirmacao"]'), emailOk && !emailsMatch);
+        if (!emailsMatch) valid = false;
+
         var cpfOk = isValidCPF(cpfInput.value);
         setFieldError(document.querySelector('[data-field="cpf"]'), !cpfOk);
         if (!cpfOk) valid = false;
@@ -810,6 +838,7 @@
           nome: nome,
           nascimento: nascimento,
           email: email,
+          emailConfirmacao: email2,
           cpf: cpfInput.value,
           cidade: cidade,
           grupo: document.getElementById('f-grupo').value.trim(),
