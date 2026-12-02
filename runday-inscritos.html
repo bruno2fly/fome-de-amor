@@ -191,6 +191,25 @@
     .cort { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .85rem; }
     .cort .ass-code { color: #9cc0ff; }
     .cort.used .ass-code { text-decoration: line-through; color: var(--muted); }
+    .edit-btn {
+      background: transparent; border: 0; color: var(--muted); cursor: pointer; padding: .1rem .35rem;
+      margin-left: .2rem; font-size: .82rem; border-radius: 6px;
+    }
+    .edit-btn:hover { color: var(--green); background: rgba(57,217,138,.1); }
+    td .edited { display: inline-block; font-size: .65rem; font-weight: 700; color: var(--amber); margin-left: .3rem; text-transform: uppercase; letter-spacing: .05em; }
+    .edit-summary {
+      grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .82rem; color: var(--muted);
+      background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem;
+    }
+    .edit-summary b { color: #fff; font-weight: 600; }
+    .mform .warn-note {
+      grid-column: 1 / -1; font-size: .82rem; color: var(--amber); background: rgba(245,185,66,.08);
+      border: 1px solid rgba(245,185,66,.3); border-radius: 10px; padding: .6rem .85rem;
+    }
+    .history { grid-column: 1 / -1; display: grid; gap: .5rem; }
+    .history .item { font-size: .8rem; color: var(--muted); border-left: 2px solid var(--line); padding-left: .7rem; }
+    .history .item b { color: #fff; font-weight: 600; }
+    .history .item s { color: rgba(255,255,255,.45); }
     .mail-ok { color: var(--green); font-size: .8rem; font-weight: 600; }
     .mail-btn {
       background: transparent; border: 1px solid rgba(255,255,255,.22); color: #fff; border-radius: 50px;
@@ -204,6 +223,7 @@
       padding: .75rem 1rem; margin-bottom: 1rem; font-size: .88rem;
     }
     .check-line { grid-column: 1 / -1; display: flex !important; align-items: center; gap: .5rem; color: #fff !important; font-size: .88rem !important; font-weight: 600 !important; }
+    .check-line[hidden] { display: none !important; }
     .check-line input { width: auto !important; accent-color: var(--green); }
     .toast {
       position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #0f2a1c; color: #fff;
@@ -280,6 +300,56 @@
       <div id="list"></div>
     </section>
   </main>
+
+  <div class="modal-bg" id="editModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="editTitle">Editar inscrição</h2>
+          <p>Corrija os dados do atleta. Pagamento e valores não mudam aqui.</p>
+        </div>
+        <button class="modal-close" type="button" id="editClose" aria-label="Fechar">×</button>
+      </div>
+      <form class="mform" id="editForm" novalidate>
+        <div class="edit-summary" id="e-summary"></div>
+
+        <div class="group-title">Atleta</div>
+        <label class="full">Nome completo<input id="e-nome" maxlength="120" autocomplete="off" /></label>
+        <label>Data de nascimento<input id="e-nascimento" type="date" /></label>
+        <label>CPF<input id="e-cpf" inputmode="numeric" maxlength="14" autocomplete="off" /></label>
+        <label>E-mail<input id="e-email" type="email" maxlength="160" autocomplete="off" /></label>
+        <label>Cidade<input id="e-cidade" maxlength="120" /></label>
+        <label class="full"><span>Grupo de corrida <span class="hint">(opcional)</span></span><input id="e-grupo" maxlength="120" /></label>
+        <label class="check-line" id="e-reenviar-wrap" hidden><input type="checkbox" id="e-reenviar" checked /> Reenviar o e-mail de confirmação para o novo endereço</label>
+
+        <div class="group-title">Inscrição</div>
+        <label>Percurso
+          <select id="e-percurso"><option>4K</option><option>8K</option><option>KIDS</option></select>
+        </label>
+        <label>Kit
+          <select id="e-plano"><option value="sem-camiseta">Sem camiseta</option><option value="com-camiseta">Com camiseta</option></select>
+        </label>
+        <label id="e-tamanho-wrap">Tamanho da camiseta
+          <select id="e-tamanho"><option value="">Selecione…</option><option>8</option><option>PP</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>XG</option></select>
+        </label>
+        <label><span>Assessoria <span class="hint">(opcional)</span></span>
+          <select id="e-assessoria"><option value="">Nenhuma</option></select>
+        </label>
+        <div class="warn-note" id="e-price-note" hidden></div>
+        <label class="full"><span>Observação <span class="hint">(opcional)</span></span><textarea id="e-obs" maxlength="300"></textarea></label>
+
+        <div class="dup" id="e-dup" hidden></div>
+        <div class="form-msg" id="e-msg" role="alert"></div>
+        <div class="actions">
+          <button type="button" class="ghost" id="editCancel">Cancelar</button>
+          <button type="submit" class="btn-small" id="editSave"><i class="fa-solid fa-check"></i> Salvar alterações</button>
+        </div>
+
+        <div class="group-title" id="e-history-title" hidden>Histórico de alterações</div>
+        <div class="history" id="e-history"></div>
+      </form>
+    </div>
+  </div>
 
   <div class="modal-bg" id="manualModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="manualTitle">
@@ -531,6 +601,124 @@
           render();
         }).catch(function (err) { if (!err || !err.auth) toast('Sem conexão. Tente novamente.'); b.disabled = false; });
       });
+
+      // ---------- Edit a registration ----------
+      var editing = null; // the registration as loaded
+      var EFIELDS = ['nome', 'nascimento', 'cpf', 'email', 'cidade', 'grupo', 'percurso', 'plano', 'tamanho', 'assessoria'];
+      var FIELD_LABEL = { nome: 'Nome', nascimento: 'Nascimento', email: 'E-mail', cpf: 'CPF', cidade: 'Cidade', grupo: 'Grupo',
+        percurso: 'Percurso', plano: 'Kit', tamanho: 'Tamanho', assessoria_code: 'Assessoria', observacao: 'Observação' };
+      function ev(id) { return $('e-' + id).value.trim(); }
+      function showValue(k, v) {
+        if (v == null || v === '') return '—';
+        if (k === 'cpf') return formatCpf(v);
+        if (k === 'nascimento') return formatBirth(v);
+        if (k === 'plano') return PLANO[v] || v;
+        if (k === 'assessoria_code') return assNames[v] || v;
+        return String(v);
+      }
+      function fillAssessoriaSelect(sel, value) {
+        sel.replaceChildren(el('option', { value: '', text: 'Nenhuma' }));
+        ((assData && assData.assessorias) || []).forEach(function (a) {
+          sel.appendChild(el('option', { value: a.code, text: a.nome + ' (' + a.code + ')' + (a.ativo ? '' : ' — desativada') }));
+        });
+        sel.value = value || '';
+      }
+      function syncEditForm() {
+        if (!editing) return;
+        $('e-tamanho-wrap').hidden = ev('plano') !== 'com-camiseta';
+        var emailChanged = ev('email').toLowerCase() !== String(editing.email || '').toLowerCase();
+        $('e-reenviar-wrap').hidden = !(emailChanged && editing.status === 'approved');
+        var priceChanged = ev('plano') !== editing.plano || ev('percurso') !== editing.percurso;
+        $('e-price-note').hidden = !priceChanged;
+        $('e-price-note').textContent = 'Mudar o percurso ou o kit não altera o valor já pago (' +
+          brl.format(Number(editing.amount_paid != null ? editing.amount_paid : editing.amount)) +
+          '). Diferenças de valor devem ser cobradas ou devolvidas fora do sistema.';
+      }
+      function openEdit(orderId) {
+        api('GET', '/api/runday/inscricao?id=' + encodeURIComponent(orderId)).then(function (res) {
+          if (!res.ok) { toast('Não foi possível abrir a inscrição.'); return; }
+          var r = res.body.inscricao; editing = r;
+          $('e-nome').value = r.nome || ''; $('e-nascimento').value = r.nascimento || ''; $('e-cpf').value = formatCpf(r.cpf || '');
+          $('e-email').value = r.email || ''; $('e-cidade').value = r.cidade || ''; $('e-grupo').value = r.grupo || '';
+          $('e-percurso').value = r.percurso; $('e-plano').value = r.plano; $('e-tamanho').value = r.tamanho || '';
+          fillAssessoriaSelect($('e-assessoria'), r.assessoria_code);
+          $('e-obs').value = r.observacao || ''; $('e-reenviar').checked = true;
+          $('e-summary').replaceChildren(
+            el('span', null, ['Código ', el('b', { text: r.order_id })]),
+            el('span', null, ['Status ', el('b', { text: r.cortesia_code ? 'Cortesia' : r.forma_pagamento === 'gratuita' ? 'Gratuita' : (STATUS[r.status] || r.status) })]),
+            el('span', null, ['Valor ', el('b', { text: brl.format(Number(r.amount_paid != null ? r.amount_paid : r.amount)) })]),
+            el('span', null, ['Origem ', el('b', { text: r.origem === 'manual' ? 'Manual' : 'Site' })])
+          );
+          var hist = res.body.historico || [];
+          $('e-history-title').hidden = !hist.length;
+          $('e-history').replaceChildren.apply($('e-history'), hist.map(function (h) {
+            var parts = [el('div', { text: new Date(h.created_at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) })];
+            Object.keys(h.mudancas).forEach(function (k) {
+              parts.push(el('div', null, [el('b', { text: (FIELD_LABEL[k] || k) + ': ' }), el('s', { text: showValue(k, h.mudancas[k].de) }), ' → ', showValue(k, h.mudancas[k].para)]));
+            });
+            return el('div', { className: 'item' }, parts);
+          }));
+          EFIELDS.forEach(function (f) { $('e-' + f).classList.remove('invalid'); });
+          $('e-dup').hidden = true; $('e-msg').textContent = '';
+          syncEditForm();
+          $('editModal').hidden = false; document.body.style.overflow = 'hidden';
+          $('e-nome').focus();
+        }).catch(function (err) { if (!err || !err.auth) toast('Sem conexão. Tente novamente.'); });
+      }
+      function closeEdit() { $('editModal').hidden = true; document.body.style.overflow = ''; editing = null; }
+      $('editClose').addEventListener('click', closeEdit);
+      $('editCancel').addEventListener('click', closeEdit);
+      $('editModal').addEventListener('click', function (e) { if (e.target === $('editModal')) closeEdit(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('editModal').hidden) closeEdit(); });
+      ['e-plano', 'e-percurso'].forEach(function (id) { $(id).addEventListener('change', syncEditForm); });
+      $('e-email').addEventListener('input', syncEditForm);
+      $('e-cpf').addEventListener('input', function () {
+        var d = this.value.replace(/\D/g, '').slice(0, 11);
+        this.value = d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2');
+      });
+      $('editForm').addEventListener('submit', function (e) { e.preventDefault(); saveEdit(false); });
+      $('list').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-edit]');
+        if (b) openEdit(b.getAttribute('data-edit'));
+      });
+
+      function saveEdit(confirmarDuplicado) {
+        if (!editing) return;
+        var btn = $('editSave');
+        EFIELDS.forEach(function (f) { $('e-' + f).classList.remove('invalid'); });
+        $('e-msg').textContent = '';
+        if (!confirmarDuplicado) $('e-dup').hidden = true;
+        btn.disabled = true;
+        api('PATCH', '/api/runday/inscricao', {
+          order_id: editing.order_id,
+          nome: ev('nome'), nascimento: ev('nascimento'), cpf: ev('cpf'), email: ev('email'), cidade: ev('cidade'), grupo: ev('grupo'),
+          percurso: ev('percurso'), plano: ev('plano'), tamanho: ev('plano') === 'com-camiseta' ? ev('tamanho') : '',
+          assessoria: ev('assessoria'), observacao: $('e-obs').value,
+          confirmarDuplicado: confirmarDuplicado, reenviarEmail: !$('e-reenviar-wrap').hidden && $('e-reenviar').checked
+        }).then(function (res) {
+          if (res.ok) {
+            if (res.body.unchanged) { toast('Nenhuma alteração para salvar.'); return; }
+            var msg = 'Inscrição atualizada';
+            if (res.body.email) msg += res.body.email.sent ? ' · e-mail reenviado' : ' · e-mail não enviado' + (res.body.email.detail && res.body.email.detail !== 'not_configured' ? ' (' + res.body.email.detail + ')' : '');
+            toast(msg); closeEdit(); load();
+            return;
+          }
+          if (res.status === 409 && res.body.error === 'duplicate') {
+            var ex = res.body.existing[0] || {};
+            $('e-dup').replaceChildren(
+              el('div', { text: 'Este CPF já tem outra inscrição confirmada: ' + (ex.nome || '') + ' — ' + (ex.percurso || '') + '.' }),
+              el('div', null, [el('button', { type: 'button', className: 'btn-small', id: 'e-dup-ok' }, ['Salvar mesmo assim'])])
+            );
+            $('e-dup').hidden = false;
+            $('e-dup-ok').addEventListener('click', function () { saveEdit(true); });
+            return;
+          }
+          var f = (res.body && res.body.fields) || [];
+          f.forEach(function (name) { if ($('e-' + name)) $('e-' + name).classList.add('invalid'); });
+          $('e-msg').textContent = f.length ? 'Confira os campos destacados' + (f.indexOf('cpf') >= 0 ? ' (CPF inválido?)' : '') + '.' : 'Não foi possível salvar. Tente novamente.';
+        }).catch(function (err) { if (!err || !err.auth) $('e-msg').textContent = 'Sem conexão. Tente novamente.'; })
+          .then(function () { btn.disabled = false; });
+      }
 
       // ---------- Manual registration ----------
       var PRICES = { adulto: { 'sem-camiseta': 69.9, 'com-camiseta': 89.9 }, kids: { 'sem-camiseta': 29.9, 'com-camiseta': 49.9 } };
@@ -860,7 +1048,10 @@
         var head = ['Nome', 'CPF', 'Nascimento', 'E-mail', 'Cidade', 'Grupo', 'Assessoria', 'Percurso', 'Kit', 'Tam.', 'Status', 'Valor', 'Pago em', 'Confirmação', 'Código'];
         var tbody = el('tbody', null, rows.map(function (r) {
           return el('tr', null, [
-            el('td', { className: 'name', text: r.nome }),
+            el('td', { className: 'name' }, [r.nome,
+              el('button', { className: 'edit-btn', type: 'button', 'data-edit': r.order_id, title: 'Editar inscrição', 'aria-label': 'Editar inscrição de ' + r.nome },
+                [el('i', { className: 'fa-solid fa-pen' })]),
+              r.editado_em ? el('span', { className: 'edited', text: 'editado', title: 'Editado em ' + new Date(r.editado_em).toLocaleString('pt-BR') }) : null]),
             el('td', { className: 'mono', text: formatCpf(r.cpf) }),
             el('td', null, [formatBirth(r.nascimento) + ' ', el('small', { text: '(' + ageOnRaceDay(r.nascimento) + ' anos)' })]),
             el('td', null, [el('a', { href: 'mailto:' + encodeURIComponent(r.email).replace(/%40/g, '@'), text: r.email })]),

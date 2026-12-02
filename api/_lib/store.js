@@ -7,6 +7,7 @@
 const REGISTRATIONS = 'runday_registrations';
 const ASSESSORIAS = 'runday_assessorias';
 const CORTESIAS = 'runday_cortesias';
+const EDICOES = 'runday_edicoes';
 
 function config() {
   const url = process.env.SUPABASE_URL;
@@ -78,7 +79,7 @@ async function listOrders() {
     'order_id', 'status', 'nome', 'nascimento', 'email', 'cpf', 'cidade', 'grupo',
     'percurso', 'plano', 'tamanho', 'amount', 'amount_paid', 'payment_id', 'paid_at', 'created_at',
     'assessoria_code', 'discount_pct', 'list_price', 'cortesia_code',
-    'origem', 'forma_pagamento', 'observacao', 'email_confirmacao_at'
+    'origem', 'forma_pagamento', 'observacao', 'email_confirmacao_at', 'editado_em'
   ].join(',');
   return request(REGISTRATIONS, 'GET', 'select=' + columns + '&order=created_at.desc');
 }
@@ -105,6 +106,20 @@ async function setConfirmationEmail(orderId, when) {
 async function listUnconfirmedEmails(limit) {
   return request(REGISTRATIONS, 'GET',
     'select=order_id&status=eq.approved&email_confirmacao_at=is.null&order=created_at.asc&limit=' + (limit || 10));
+}
+
+/** Updates a registration's fields; returns the updated row or null. */
+async function updateOrder(orderId, patch) {
+  const rows = await request(REGISTRATIONS, 'PATCH', 'order_id=' + eq(orderId), patch);
+  return rows[0] || null;
+}
+
+/** Edit history (newest first). */
+async function insertEdicao(orderId, mudancas) {
+  await request(EDICOES, 'POST', '', { order_id: orderId, mudancas }, 'return=minimal');
+}
+async function listEdicoes(orderId) {
+  return request(EDICOES, 'GET', 'select=mudancas,created_at&order_id=' + eq(orderId) + '&order=created_at.desc&limit=50');
 }
 
 /** Confirmed (approved) registrations for a CPF, to warn about duplicates. */
@@ -195,6 +210,7 @@ async function releaseCortesia(code, orderId) {
 
 module.exports = {
   insertOrder, getOrder, applyPaymentUpdate, listOrders, findApprovedByCpf,
+  updateOrder, insertEdicao, listEdicoes,
   claimConfirmationEmail, setConfirmationEmail, listUnconfirmedEmails,
   getAssessoria, listAssessorias, insertAssessoria, setAssessoriaAtivo,
   getAssessoriaByPainelToken, setPainelToken,
