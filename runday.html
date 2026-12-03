@@ -259,6 +259,8 @@
       font-size: .78rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase;
       color: rgba(255,255,255,.5); margin-bottom: .9rem;
     }
+    .lote-info { margin: -.5rem 0 .9rem; font-size: .85rem; color: rgba(255,255,255,.65); }
+    .lote-info b { color: var(--green); font-weight: 700; }
     .plan-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.1rem; }
     .plan-card {
       position: relative; display: block; cursor: pointer;
@@ -520,15 +522,16 @@
       <span class="field-error" id="percurso-error" style="display:none; margin:-.5rem 0 1rem;">Selecione o percurso que você vai correr.</span>
 
       <p class="plan-label">Escolha seu kit</p>
+      <p class="lote-info" id="loteInfo" hidden></p>
       <div class="plan-options" data-field="plano">
         <label class="plan-card" id="plan-sem">
           <input type="radio" name="plano" value="sem-camiseta" />
-          <div class="plan-price">R$ 69,90</div>
+          <div class="plan-price">R$ 79,90</div>
           <div class="plan-name">Sem camiseta</div>
         </label>
         <label class="plan-card" id="plan-com">
           <input type="radio" name="plano" value="com-camiseta" />
-          <div class="plan-price">R$ 89,90</div>
+          <div class="plan-price">R$ 99,90</div>
           <div class="plan-name">Com camiseta</div>
         </label>
       </div>
@@ -599,10 +602,12 @@
       var submitBtnHtml = submitBtn.innerHTML;
       var SUBMIT_FREE_HTML = '<i class="fa-solid fa-check"></i> Confirmar inscrição cortesia';
       // Display only; the server sets the real price (api/_lib/registration.js).
+      // These are a fallback; the current lot is loaded from /api/precos below.
       var PRICES = {
-        adulto: { 'sem-camiseta': 69.9, 'com-camiseta': 89.9 },
+        adulto: { 'sem-camiseta': 79.9, 'com-camiseta': 99.9 },
         kids: { 'sem-camiseta': 29.9, 'com-camiseta': 49.9 }
       };
+      var loteAtual = null;
       function currentPrices() {
         var p = document.querySelector('input[name="percurso"]:checked');
         return p && p.value === 'KIDS' ? PRICES.kids : PRICES.adulto;
@@ -633,7 +638,27 @@
           }
         });
         if (!submitting) submitBtn.innerHTML = appliedCode && appliedCode.tipo === 'cortesia' ? SUBMIT_FREE_HTML : submitBtnHtml;
+        renderLote();
       }
+
+      function renderLote() {
+        var info = document.getElementById('loteInfo');
+        var kids = document.querySelector('input[name="percurso"]:checked');
+        if (!loteAtual || (kids && kids.value === 'KIDS')) { info.hidden = true; return; }
+        info.textContent = '';
+        var b = document.createElement('b'); b.textContent = loteAtual.lote;
+        info.appendChild(b);
+        if (loteAtual.ate) {
+          var d = loteAtual.ate.split('-');
+          info.appendChild(document.createTextNode(' · valores válidos até ' + d[2] + '/' + d[1]));
+        }
+        info.hidden = false;
+      }
+      fetch('/api/precos').then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
+        if (!p || !p.adulto) return;
+        PRICES.adulto = p.adulto; PRICES.kids = p.kids; loteAtual = p;
+        renderPrices();
+      }).catch(function () {});
 
       function setCode(result, message) {
         appliedCode = result;

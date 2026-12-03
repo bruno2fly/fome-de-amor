@@ -721,7 +721,10 @@
       }
 
       // ---------- Manual registration ----------
-      var PRICES = { adulto: { 'sem-camiseta': 69.9, 'com-camiseta': 89.9 }, kids: { 'sem-camiseta': 29.9, 'com-camiseta': 49.9 } };
+      // Fallback; the current lot is loaded from /api/precos.
+      var PRICES = { adulto: { 'sem-camiseta': 79.9, 'com-camiseta': 99.9 }, kids: { 'sem-camiseta': 29.9, 'com-camiseta': 49.9 } };
+      fetch('/api/precos').then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (p) { if (p && p.adulto) { PRICES.adulto = p.adulto; PRICES.kids = p.kids; } }).catch(function () {});
       var valorTouched = false;
       var mFields = ['nome', 'nascimento', 'cpf', 'email', 'cidade', 'percurso', 'plano', 'tamanho', 'assessoria', 'forma', 'valor'];
       function mv(id) { return $('m-' + id).value.trim(); }

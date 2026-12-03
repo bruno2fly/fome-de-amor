@@ -5,16 +5,36 @@ const SITE_URL = 'https://fomedeamor.com.br';
 
 // Prices in BRL. Never accept a price from the client.
 const PLANS = {
-  'sem-camiseta': { price: 69.9, label: 'Kit sem camiseta' },
-  'com-camiseta': { price: 89.9, label: 'Kit com camiseta' }
+  'sem-camiseta': { label: 'Kit sem camiseta' },
+  'com-camiseta': { label: 'Kit com camiseta' }
 };
 
-// Kids (percurso KIDS) pay less.
+// Adult price lots (from the regulation). Each lot is valid through the end of
+// its "ate" day, Brasília time; the last lot has no end. The current lot is
+// picked automatically by date, so lots change on their own.
+const LOTES = [
+  { nome: '1º lote', ate: '2026-11-30', precos: { 'sem-camiseta': 69.9, 'com-camiseta': 89.9 } },
+  { nome: '2º lote', ate: '2027-01-15', precos: { 'sem-camiseta': 79.9, 'com-camiseta': 99.9 } },
+  { nome: '3º lote', ate: null, precos: { 'sem-camiseta': 89.9, 'com-camiseta': 109.9 } }
+];
+
+// Kids (percurso KIDS) have a single lot.
 const KIDS_PRICES = { 'sem-camiseta': 29.9, 'com-camiseta': 49.9 };
 
+/** Today's date (YYYY-MM-DD) in Brasília (UTC-3, no daylight saving since 2019). */
+function brasiliaDate(now) {
+  return new Date((now ? now.getTime() : Date.now()) - 3 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+/** The adult lot in force at a given moment (defaults to now). */
+function currentLote(now) {
+  const today = brasiliaDate(now);
+  return LOTES.find((l) => !l.ate || today <= l.ate);
+}
+
 /** Price in BRL for a kit and distance. The only place prices are decided. */
-function priceFor(plano, percurso) {
-  return percurso === 'KIDS' ? KIDS_PRICES[plano] : PLANS[plano].price;
+function priceFor(plano, percurso, now) {
+  return percurso === 'KIDS' ? KIDS_PRICES[plano] : currentLote(now).precos[plano];
 }
 
 const PERCURSOS = ['4K', '8K', 'KIDS'];
@@ -93,4 +113,4 @@ function newOrderId() {
   return 'RD27-' + id;
 }
 
-module.exports = { SITE_URL, PLANS, KIDS_PRICES, priceFor, validateRegistration, newOrderId, isValidCPF };
+module.exports = { SITE_URL, PLANS, LOTES, KIDS_PRICES, currentLote, priceFor, validateRegistration, newOrderId, isValidCPF };
