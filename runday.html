@@ -282,6 +282,7 @@
       width: 54px; height: 44px; display: flex; align-items: center; justify-content: center;
       font-weight: 800; font-size: .9rem; transition: var(--transition);
     }
+    .size-chip.wide { width: auto; padding: 0 .9rem; white-space: nowrap; }
     .size-chip input { position: absolute; opacity: 0; }
     .size-hint { font-size: .75rem; color: rgba(255,255,255,.45); }
     .size-chip:hover { border-color: rgba(57,217,138,.5); }
@@ -547,8 +548,10 @@
           <label class="size-chip"><input type="radio" name="tamanho" value="G" />G</label>
           <label class="size-chip"><input type="radio" name="tamanho" value="GG" />GG</label>
           <label class="size-chip"><input type="radio" name="tamanho" value="XG" />XG</label>
+          <label class="size-chip wide"><input type="radio" name="tamanho" value="Baby Look P" />Baby Look P</label>
+          <label class="size-chip wide"><input type="radio" name="tamanho" value="Baby Look M" />Baby Look M</label>
         </div>
-        <span class="size-hint">Tamanho 8: infantil.</span>
+        <span class="size-hint">Tamanho 8: infantil. Baby Look: modelo feminino.</span>
         <span class="field-error" id="tamanho-error">Selecione o tamanho da camiseta.</span>
       </div>
 
