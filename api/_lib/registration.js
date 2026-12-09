@@ -38,7 +38,7 @@ function priceFor(plano, percurso, now) {
 }
 
 const PERCURSOS = ['4K', '8K', 'KIDS'];
-const TAMANHOS = ['8', 'PP', 'P', 'M', 'G', 'GG', 'XG'];
+const TAMANHOS = ['8', 'PP', 'P', 'M', 'G', 'GG', 'XG', 'Baby Look P', 'Baby Look M'];
 
 function str(v, max) {
   return typeof v === 'string' ? v.trim().slice(0, max) : '';
@@ -79,7 +79,7 @@ function validateRegistration(body) {
     grupo: str(b.grupo, 120) || null,
     percurso: str(b.percurso, 10),
     plano: str(b.plano, 20),
-    tamanho: str(b.tamanho, 4) || null
+    tamanho: str(b.tamanho, 12) || null
   };
 
   const errors = [];
