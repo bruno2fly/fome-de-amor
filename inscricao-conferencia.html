@@ -140,6 +140,8 @@
 
     footer { background: #0d0d0d; color: white; text-align: center; padding: 2rem 1.25rem; font-size: .78rem; opacity: .5; }
   </style>
+  <!-- Seflab: the editable text, photos and links on this page come from Fome de Amor's Seflab account (Website page) -->
+  <script src="https://app.seflab.com/sef.js" data-site="fome-de-amor" defer></script>
 </head>
 <body>
 
@@ -152,26 +154,26 @@
   </nav>
 
   <!-- HERO -->
-  <div class="hero">
-    <img src="conferencia2026.jpg" alt="Conferência de Missões 2026" class="conf-img" />
-    <div class="hero-badge"><i class="fa-solid fa-globe"></i>&nbsp; Evento Gratuito</div>
-    <h1>Conferência de Missões 2026</h1>
-    <p>Três dias de adoração, palavra e missão em Guaramirim/SC. Venha com sua família!</p>
-    <div class="dates">
-      <div class="date-chip"><i class="fa-solid fa-calendar-day"></i> 15 de Maio — 19h</div>
-      <div class="date-chip"><i class="fa-solid fa-calendar-day"></i> 16 de Maio — 9h e 19h</div>
-      <div class="date-chip"><i class="fa-solid fa-calendar-day"></i> 17 de Maio — 9h e 19h</div>
+  <div class="hero" data-seflab-section="conferencia.hero">
+    <img src="conferencia2026.jpg" alt="Conferência de Missões 2026" class="conf-img"  data-seflab-src="conferencia.hero.img1"/>
+    <div class="hero-badge"><i class="fa-solid fa-globe"></i>&nbsp; <sef-text data-seflab="conferencia.hero.span1">Evento Gratuito</sef-text></div>
+    <h1 data-seflab="conferencia.hero.h11">Conferência de Missões 2026</h1>
+    <p data-seflab="conferencia.hero.p1">Três dias de adoração, palavra e missão em Guaramirim/SC. Venha com sua família!</p>
+    <div class="dates" data-seflab-list="conferencia.hero.list1">
+      <div class="date-chip" data-seflab-item><i class="fa-solid fa-calendar-day"></i> <sef-text data-seflab-field="text">15 de Maio — 19h</sef-text></div>
+      <div class="date-chip" data-seflab-item><i class="fa-solid fa-calendar-day"></i> <sef-text data-seflab-field="text">16 de Maio — 9h e 19h</sef-text></div>
+      <div class="date-chip" data-seflab-item><i class="fa-solid fa-calendar-day"></i> <sef-text data-seflab-field="text">17 de Maio — 9h e 19h</sef-text></div>
     </div>
   </div>
 
   <!-- FORM -->
-  <div class="form-wrap">
+  <div class="form-wrap" data-seflab-section="conferencia.form-wrap">
     <div class="form-card">
       <div class="form-card-header">
         <i class="fa-solid fa-pen-to-square"></i>
         <div>
-          <h2>Faça sua Inscrição</h2>
-          <p>Gratuito — inscrição necessária para organização</p>
+          <h2 data-seflab="conferencia.form-wrap.h21">Faça sua Inscrição</h2>
+          <p data-seflab="conferencia.form-wrap.p1">Gratuito — inscrição necessária para organização</p>
         </div>
       </div>
 
@@ -236,8 +238,8 @@
       <!-- SUCCESS STATE -->
       <div class="success-card" id="successCard">
         <div class="success-icon">✅</div>
-        <h3>Inscrição Enviada!</h3>
-        <p>Sua inscrição foi enviada pelo WhatsApp. Aguarde a confirmação da equipe do Fome de Amor.</p>
+        <h3 data-seflab="conferencia.form-wrap.h31">Inscrição Enviada!</h3>
+        <p data-seflab="conferencia.form-wrap.p2">Sua inscrição foi enviada pelo WhatsApp. Aguarde a confirmação da equipe do Fome de Amor.</p>
         <button class="success-btn" onclick="window.location.href='index.html'">
           <i class="fa-solid fa-house"></i> Voltar ao Site
         </button>
@@ -246,31 +248,31 @@
   </div>
 
   <!-- PROGRAMAÇÃO -->
-  <div class="info-section">
+  <div class="info-section" data-seflab-section="conferencia.info-section">
     <div class="info-card">
-      <h3><i class="fa-solid fa-calendar-days"></i> Programação</h3>
+      <h3><i class="fa-solid fa-calendar-days"></i> <sef-text data-seflab="conferencia.info-section.span1">Programação</sef-text></h3>
       <div class="prog-item">
-        <div class="prog-date">15 Mai</div>
-        <div class="prog-times"><strong>19h00</strong> — Abertura da Conferência</div>
+        <div class="prog-date" data-seflab="conferencia.info-section.div1">15 Mai</div>
+        <div class="prog-times"><strong data-seflab="conferencia.info-section.strong1">19h00</strong> <sef-text data-seflab="conferencia.info-section.span2">— Abertura da Conferência</sef-text></div>
       </div>
       <div class="prog-item">
-        <div class="prog-date">16 Mai</div>
-        <div class="prog-times"><strong>9h00</strong> — Manhã de Missões<br><strong>19h00</strong> — Noite de Missões</div>
+        <div class="prog-date" data-seflab="conferencia.info-section.div2">16 Mai</div>
+        <div class="prog-times" data-seflab-list="conferencia.info-section.list1"><strong data-seflab-item data-seflab-field="text">9h00</strong> — Manhã de Missões<br><strong data-seflab-item data-seflab-field="text">19h00</strong> — Noite de Missões</div>
       </div>
       <div class="prog-item">
-        <div class="prog-date">17 Mai</div>
-        <div class="prog-times"><strong>9h00</strong> — Manhã de Encerramento<br><strong>19h00</strong> — Culto de Encerramento</div>
+        <div class="prog-date" data-seflab="conferencia.info-section.div3">17 Mai</div>
+        <div class="prog-times" data-seflab-list="conferencia.info-section.list2"><strong data-seflab-item data-seflab-field="text">9h00</strong> — Manhã de Encerramento<br><strong data-seflab-item data-seflab-field="text">19h00</strong> — Culto de Encerramento</div>
       </div>
     </div>
 
     <div class="info-card">
-      <h3><i class="fa-solid fa-location-dot"></i> Local</h3>
+      <h3><i class="fa-solid fa-location-dot"></i> <sef-text data-seflab="conferencia.info-section.span3">Local</sef-text></h3>
       <p style="font-size:.92rem;color:var(--gray-500);line-height:1.7;">
-        <strong style="color:var(--black);">Projeto Fome de Amor — Sede</strong><br>
-        Rua Natal Deretti, Nova Esperança<br>
-        Guaramirim, Santa Catarina<br><br>
-        <a href="tel:+5547999955258" style="color:var(--red);font-weight:600;">
-          <i class="fa-solid fa-phone"></i> (47) 99995-5258
+        <strong style="color:var(--black);" data-seflab="conferencia.info-section.strong2">Projeto Fome de Amor — Sede</strong><br>
+        <sef-text data-seflab="conferencia.info-section.span4">Rua Natal Deretti, Nova Esperança</sef-text><br>
+        <sef-text data-seflab="conferencia.info-section.span5">Guaramirim, Santa Catarina</sef-text><br><br>
+        <a href="tel:+5547999955258" style="color:var(--red);font-weight:600;" data-seflab-href="conferencia.info-section.link1">
+          <i class="fa-solid fa-phone"></i> <sef-text data-seflab="conferencia.info-section.a1">(47) 99995-5258</sef-text>
         </a>
       </p>
     </div>

@@ -164,6 +164,8 @@
 
     footer { background: #0d0d0d; color: white; text-align: center; padding: 2rem 1.25rem; font-size: .78rem; opacity: .5; }
   </style>
+  <!-- Seflab: the editable text, photos and links on this page come from Fome de Amor's Seflab account (Website page) -->
+  <script src="https://app.seflab.com/sef.js" data-site="fome-de-amor" defer></script>
 </head>
 <body>
 
@@ -176,23 +178,23 @@
   </nav>
 
   <!-- HERO -->
-  <div class="hero">
+  <div class="hero" data-seflab-section="casa.hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-content">
-      <div class="hero-badge"><i class="fa-solid fa-fire"></i>&nbsp; Pequenos Grupos</div>
-      <h1>De Casa em Casa</h1>
-      <p>Toda terça-feira nos reunimos em pequenos grupos nos lares para orar, ler a Bíblia e viver a fé em comunidade.</p>
-      <div class="hero-info">
-        <div class="hero-chip"><i class="fa-solid fa-calendar-day"></i> Toda Terça-Feira</div>
-        <div class="hero-chip"><i class="fa-solid fa-clock"></i> 19h30</div>
-        <div class="hero-chip"><i class="fa-solid fa-users"></i> 6 Grupos Ativos</div>
+      <div class="hero-badge"><i class="fa-solid fa-fire"></i>&nbsp; <sef-text data-seflab="casa.hero.span1">Pequenos Grupos</sef-text></div>
+      <h1 data-seflab="casa.hero.h11">De Casa em Casa</h1>
+      <p data-seflab="casa.hero.p1">Toda terça-feira nos reunimos em pequenos grupos nos lares para orar, ler a Bíblia e viver a fé em comunidade.</p>
+      <div class="hero-info" data-seflab-list="casa.hero.list1">
+        <div class="hero-chip" data-seflab-item><i class="fa-solid fa-calendar-day"></i> <sef-text data-seflab-field="text">Toda Terça-Feira</sef-text></div>
+        <div class="hero-chip" data-seflab-item><i class="fa-solid fa-clock"></i> <sef-text data-seflab-field="text">19h30</sef-text></div>
+        <div class="hero-chip" data-seflab-item><i class="fa-solid fa-users"></i> <sef-text data-seflab-field="text">6 Grupos Ativos</sef-text></div>
       </div>
     </div>
   </div>
 
   <!-- SEARCH + GROUPS -->
-  <div class="search-section">
+  <div class="search-section" data-seflab-section="casa.search-section">
 
     <div class="search-box">
       <label class="search-label"><i class="fa-solid fa-magnifying-glass"></i> Encontre o grupo mais próximo de você</label>
@@ -204,94 +206,94 @@
       </div>
     </div>
 
-    <div class="groups-grid" id="groupsGrid">
+    <div class="groups-grid" id="groupsGrid" data-seflab-list="casa.search-section.list1">
 
       <!-- Grupo 1: Patrick e Andreia -->
-      <div class="group-card" data-search="bananal do sul guaramirim patrick andreia">
+      <div class="group-card" data-search="bananal do sul guaramirim patrick andreia" data-seflab-item>
         <div class="group-card-header">
-          <div class="group-location"><i class="fa-solid fa-location-dot"></i> Guaramirim / SC</div>
-          <div class="group-leaders">Patrick e Andreia</div>
-          <div class="group-neighborhood"><i class="fa-solid fa-map-pin"></i> Bananal do Sul — Guaramirim</div>
+          <div class="group-location"><i class="fa-solid fa-location-dot"></i> <sef-text data-seflab-field="text">Guaramirim / SC</sef-text></div>
+          <div class="group-leaders" data-seflab-field="label">Patrick e Andreia</div>
+          <div class="group-neighborhood"><i class="fa-solid fa-map-pin"></i> <sef-text data-seflab-field="text2">Bananal do Sul — Guaramirim</sef-text></div>
         </div>
         <div class="group-card-footer">
-          <div class="group-schedule"><i class="fa-solid fa-clock"></i> <span>Terças &nbsp;<strong>19h30</strong></span></div>
-          <a href="https://wa.me/5547999955258?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20participar%20do%20grupo%20De%20Casa%20em%20Casa%20do%20Bananal%20do%20Sul." target="_blank" class="whatsapp-btn">
-            <i class="fa-brands fa-whatsapp"></i> Entrar em Contato
+          <div class="group-schedule"><i class="fa-solid fa-clock"></i> <span><sef-text data-seflab-field="text3">Terças</sef-text> &nbsp;<strong data-seflab-field="label2">19h30</strong></span></div>
+          <a href="https://wa.me/5547999955258?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20participar%20do%20grupo%20De%20Casa%20em%20Casa%20do%20Bananal%20do%20Sul." target="_blank" class="whatsapp-btn" data-seflab-field-href="link">
+            <i class="fa-brands fa-whatsapp"></i> <sef-text data-seflab-field="button">Entrar em Contato</sef-text>
           </a>
         </div>
       </div>
 
       <!-- Grupo 2: Lucas e Emily -->
-      <div class="group-card" data-search="escolinha guaramirim lucas emelly">
+      <div class="group-card" data-search="escolinha guaramirim lucas emelly" data-seflab-item>
         <div class="group-card-header">
-          <div class="group-location"><i class="fa-solid fa-location-dot"></i> Guaramirim / SC</div>
-          <div class="group-leaders">Lucas e Emelly</div>
-          <div class="group-neighborhood"><i class="fa-solid fa-map-pin"></i> Escolinha — Guaramirim</div>
+          <div class="group-location"><i class="fa-solid fa-location-dot"></i> <sef-text data-seflab-field="text">Guaramirim / SC</sef-text></div>
+          <div class="group-leaders" data-seflab-field="label">Lucas e Emelly</div>
+          <div class="group-neighborhood"><i class="fa-solid fa-map-pin"></i> <sef-text data-seflab-field="text2">Escolinha — Guaramirim</sef-text></div>
         </div>
         <div class="group-card-footer">
-          <div class="group-schedule"><i class="fa-solid fa-clock"></i> <span>Terças &nbsp;<strong>19h30</strong></span></div>
-          <a href="https://wa.me/5547996834158?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20participar%20do%20grupo%20De%20Casa%20em%20Casa%20da%20Escolinha." target="_blank" class="whatsapp-btn">
-            <i class="fa-brands fa-whatsapp"></i> Entrar em Contato
+          <div class="group-schedule"><i class="fa-solid fa-clock"></i> <span><sef-text data-seflab-field="text3">Terças</sef-text> &nbsp;<strong data-seflab-field="label2">19h30</strong></span></div>
+          <a href="https://wa.me/5547996834158?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20participar%20do%20grupo%20De%20Casa%20em%20Casa%20da%20Escolinha." target="_blank" class="whatsapp-btn" data-seflab-field-href="link">
+            <i class="fa-brands fa-whatsapp"></i> <sef-text data-seflab-field="button">Entrar em Contato</sef-text>
           </a>
         </div>
       </div>
 
       <!-- Grupo 3: Marcelo e Josy -->
-      <div class="group-card" data-search="centro guaramirim marcelo josy">
+      <div class="group-card" data-search="centro guaramirim marcelo josy" data-seflab-item>
         <div class="group-card-header">
-          <div class="group-location"><i class="fa-solid fa-location-dot"></i> Guaramirim / SC</div>
-          <div class="group-leaders">Marcelo e Josy</div>
-          <div class="group-neighborhood"><i class="fa-solid fa-map-pin"></i> Centro — Guaramirim</div>
+          <div class="group-location"><i class="fa-solid fa-location-dot"></i> <sef-text data-seflab-field="text">Guaramirim / SC</sef-text></div>
+          <div class="group-leaders" data-seflab-field="label">Marcelo e Josy</div>
+          <div class="group-neighborhood"><i class="fa-solid fa-map-pin"></i> <sef-text data-seflab-field="text2">Centro — Guaramirim</sef-text></div>
         </div>
         <div class="group-card-footer">
-          <div class="group-schedule"><i class="fa-solid fa-clock"></i> <span>Terças &nbsp;<strong>19h30</strong></span></div>
-          <a href="https://wa.me/5547984736979?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20participar%20do%20grupo%20De%20Casa%20em%20Casa%20do%20Centro%20de%20Guaramirim." target="_blank" class="whatsapp-btn">
-            <i class="fa-brands fa-whatsapp"></i> Entrar em Contato
+          <div class="group-schedule"><i class="fa-solid fa-clock"></i> <span><sef-text data-seflab-field="text3">Terças</sef-text> &nbsp;<strong data-seflab-field="label2">19h30</strong></span></div>
+          <a href="https://wa.me/5547984736979?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20participar%20do%20grupo%20De%20Casa%20em%20Casa%20do%20Centro%20de%20Guaramirim." target="_blank" class="whatsapp-btn" data-seflab-field-href="link">
+            <i class="fa-brands fa-whatsapp"></i> <sef-text data-seflab-field="button">Entrar em Contato</sef-text>
           </a>
         </div>
       </div>
 
       <!-- Grupo 4: Gustavo e Edinara -->
-      <div class="group-card" data-search="ilha da figueira jaragua do sul gustavo edinara jaragua">
+      <div class="group-card" data-search="ilha da figueira jaragua do sul gustavo edinara jaragua" data-seflab-item>
         <div class="group-card-header">
-          <div class="group-location"><i class="fa-solid fa-location-dot"></i> Jaraguá do Sul / SC</div>
-          <div class="group-leaders">Gustavo e Edinara</div>
-          <div class="group-neighborhood"><i class="fa-solid fa-map-pin"></i> Ilha da Figueira — Jaraguá do Sul</div>
+          <div class="group-location"><i class="fa-solid fa-location-dot"></i> <sef-text data-seflab-field="text">Jaraguá do Sul / SC</sef-text></div>
+          <div class="group-leaders" data-seflab-field="label">Gustavo e Edinara</div>
+          <div class="group-neighborhood"><i class="fa-solid fa-map-pin"></i> <sef-text data-seflab-field="text2">Ilha da Figueira — Jaraguá do Sul</sef-text></div>
         </div>
         <div class="group-card-footer">
-          <div class="group-schedule"><i class="fa-solid fa-clock"></i> <span>Terças &nbsp;<strong>19h30</strong></span></div>
-          <a href="https://wa.me/5547999985062?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20participar%20do%20grupo%20De%20Casa%20em%20Casa%20da%20Ilha%20da%20Figueira%20em%20Jaragu%C3%A1%20do%20Sul." target="_blank" class="whatsapp-btn">
-            <i class="fa-brands fa-whatsapp"></i> Entrar em Contato
+          <div class="group-schedule"><i class="fa-solid fa-clock"></i> <span><sef-text data-seflab-field="text3">Terças</sef-text> &nbsp;<strong data-seflab-field="label2">19h30</strong></span></div>
+          <a href="https://wa.me/5547999985062?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20participar%20do%20grupo%20De%20Casa%20em%20Casa%20da%20Ilha%20da%20Figueira%20em%20Jaragu%C3%A1%20do%20Sul." target="_blank" class="whatsapp-btn" data-seflab-field-href="link">
+            <i class="fa-brands fa-whatsapp"></i> <sef-text data-seflab-field="button">Entrar em Contato</sef-text>
           </a>
         </div>
       </div>
 
       <!-- Grupo 5: Sheldon e Natasha -->
-      <div class="group-card" data-search="ilha da figueira guaramirim sheldon natasha">
+      <div class="group-card" data-search="ilha da figueira guaramirim sheldon natasha" data-seflab-item>
         <div class="group-card-header">
-          <div class="group-location"><i class="fa-solid fa-location-dot"></i> Guaramirim / SC</div>
-          <div class="group-leaders">Sheldon e Natasha</div>
-          <div class="group-neighborhood"><i class="fa-solid fa-map-pin"></i> Ilha da Figueira — Guaramirim</div>
+          <div class="group-location"><i class="fa-solid fa-location-dot"></i> <sef-text data-seflab-field="text">Guaramirim / SC</sef-text></div>
+          <div class="group-leaders" data-seflab-field="label">Sheldon e Natasha</div>
+          <div class="group-neighborhood"><i class="fa-solid fa-map-pin"></i> <sef-text data-seflab-field="text2">Ilha da Figueira — Guaramirim</sef-text></div>
         </div>
         <div class="group-card-footer">
-          <div class="group-schedule"><i class="fa-solid fa-clock"></i> <span>Terças &nbsp;<strong>19h30</strong></span></div>
-          <a href="https://wa.me/5547988814087?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20participar%20do%20grupo%20De%20Casa%20em%20Casa%20da%20Ilha%20da%20Figueira%20em%20Guaramirim." target="_blank" class="whatsapp-btn">
-            <i class="fa-brands fa-whatsapp"></i> Entrar em Contato
+          <div class="group-schedule"><i class="fa-solid fa-clock"></i> <span><sef-text data-seflab-field="text3">Terças</sef-text> &nbsp;<strong data-seflab-field="label2">19h30</strong></span></div>
+          <a href="https://wa.me/5547988814087?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20participar%20do%20grupo%20De%20Casa%20em%20Casa%20da%20Ilha%20da%20Figueira%20em%20Guaramirim." target="_blank" class="whatsapp-btn" data-seflab-field-href="link">
+            <i class="fa-brands fa-whatsapp"></i> <sef-text data-seflab-field="button">Entrar em Contato</sef-text>
           </a>
         </div>
       </div>
 
       <!-- Grupo 6: Julio e Laira -->
-      <div class="group-card" data-search="centro schroeder julio laira">
+      <div class="group-card" data-search="centro schroeder julio laira" data-seflab-item>
         <div class="group-card-header">
-          <div class="group-location"><i class="fa-solid fa-location-dot"></i> Schroeder / SC</div>
-          <div class="group-leaders">Julio e Laira</div>
-          <div class="group-neighborhood"><i class="fa-solid fa-map-pin"></i> Centro — Schroeder</div>
+          <div class="group-location"><i class="fa-solid fa-location-dot"></i> <sef-text data-seflab-field="text">Schroeder / SC</sef-text></div>
+          <div class="group-leaders" data-seflab-field="label">Julio e Laira</div>
+          <div class="group-neighborhood"><i class="fa-solid fa-map-pin"></i> <sef-text data-seflab-field="text2">Centro — Schroeder</sef-text></div>
         </div>
         <div class="group-card-footer">
-          <div class="group-schedule"><i class="fa-solid fa-clock"></i> <span>Terças &nbsp;<strong>19h30</strong></span></div>
-          <a href="https://wa.me/5547992808112?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20participar%20do%20grupo%20De%20Casa%20em%20Casa%20do%20Centro%20de%20Schroeder." target="_blank" class="whatsapp-btn">
-            <i class="fa-brands fa-whatsapp"></i> Entrar em Contato
+          <div class="group-schedule"><i class="fa-solid fa-clock"></i> <span><sef-text data-seflab-field="text3">Terças</sef-text> &nbsp;<strong data-seflab-field="label2">19h30</strong></span></div>
+          <a href="https://wa.me/5547992808112?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20participar%20do%20grupo%20De%20Casa%20em%20Casa%20do%20Centro%20de%20Schroeder." target="_blank" class="whatsapp-btn" data-seflab-field-href="link">
+            <i class="fa-brands fa-whatsapp"></i> <sef-text data-seflab-field="button">Entrar em Contato</sef-text>
           </a>
         </div>
       </div>
@@ -301,40 +303,40 @@
     <!-- NO RESULTS -->
     <div class="no-results" id="noResults">
       <div class="icon">🔍</div>
-      <h3>Nenhum grupo encontrado</h3>
-      <p>Ainda não temos um grupo na sua região, mas você pode entrar em contato para saber mais!</p>
-      <a href="https://wa.me/5547999955258?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20De%20Casa%20em%20Casa%20na%20minha%20regi%C3%A3o." target="_blank" class="contact-btn">
-        <i class="fa-brands fa-whatsapp"></i> Falar com a equipe
+      <h3 data-seflab="casa.search-section.h31">Nenhum grupo encontrado</h3>
+      <p data-seflab="casa.search-section.p1">Ainda não temos um grupo na sua região, mas você pode entrar em contato para saber mais!</p>
+      <a href="https://wa.me/5547999955258?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Fome%20de%20Amor%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20De%20Casa%20em%20Casa%20na%20minha%20regi%C3%A3o." target="_blank" class="contact-btn" data-seflab-href="casa.search-section.link1">
+        <i class="fa-brands fa-whatsapp"></i> <sef-text data-seflab="casa.search-section.a1">Falar com a equipe</sef-text>
       </a>
     </div>
 
   </div>
 
   <!-- COMO FUNCIONA -->
-  <div class="how-section">
+  <div class="how-section" data-seflab-section="casa.how-section">
     <div class="how-inner">
-      <div class="section-tag"><i class="fa-solid fa-circle-dot"></i>&nbsp; Como funciona</div>
-      <h2 class="section-title">Simples, íntimo e transformador</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">01</div>
-          <div class="step-title">Encontre um grupo</div>
-          <div class="step-desc">Busque pelo seu bairro ou cidade e veja qual grupo está mais perto de você</div>
+      <div class="section-tag"><i class="fa-solid fa-circle-dot"></i>&nbsp; <sef-text data-seflab="casa.how-section.span1">Como funciona</sef-text></div>
+      <h2 class="section-title" data-seflab="casa.how-section.h21">Simples, íntimo e transformador</h2>
+      <div class="steps" data-seflab-list="casa.how-section.list1">
+        <div class="step" data-seflab-item>
+          <div class="step-num" data-seflab-field="label">01</div>
+          <div class="step-title" data-seflab-field="label2">Encontre um grupo</div>
+          <div class="step-desc" data-seflab-field="label3">Busque pelo seu bairro ou cidade e veja qual grupo está mais perto de você</div>
         </div>
-        <div class="step">
-          <div class="step-num">02</div>
-          <div class="step-title">Entre em contato</div>
-          <div class="step-desc">Mande uma mensagem pelo WhatsApp para o líder do grupo e confirme presença</div>
+        <div class="step" data-seflab-item>
+          <div class="step-num" data-seflab-field="label">02</div>
+          <div class="step-title" data-seflab-field="label2">Entre em contato</div>
+          <div class="step-desc" data-seflab-field="label3">Mande uma mensagem pelo WhatsApp para o líder do grupo e confirme presença</div>
         </div>
-        <div class="step">
-          <div class="step-num">03</div>
-          <div class="step-title">Apareça na terça</div>
-          <div class="step-desc">Toda terça às 19h30 — oração, leitura da Bíblia e comunidade num lar acolhedor</div>
+        <div class="step" data-seflab-item>
+          <div class="step-num" data-seflab-field="label">03</div>
+          <div class="step-title" data-seflab-field="label2">Apareça na terça</div>
+          <div class="step-desc" data-seflab-field="label3">Toda terça às 19h30 — oração, leitura da Bíblia e comunidade num lar acolhedor</div>
         </div>
-        <div class="step">
-          <div class="step-num">04</div>
-          <div class="step-title">Faça parte</div>
-          <div class="step-desc">Construa amizades reais e cresça na fé junto com uma comunidade que se importa</div>
+        <div class="step" data-seflab-item>
+          <div class="step-num" data-seflab-field="label">04</div>
+          <div class="step-title" data-seflab-field="label2">Faça parte</div>
+          <div class="step-desc" data-seflab-field="label3">Construa amizades reais e cresça na fé junto com uma comunidade que se importa</div>
         </div>
       </div>
     </div>

@@ -132,6 +132,8 @@
     .footer-divider { width: 100%; height: 1px; background: rgba(255,255,255,.05); }
     .footer-copy { font-size: .78rem; color: rgba(255,255,255,.25); }
   </style>
+  <!-- Seflab: the editable text, photos and links on this page come from Fome de Amor's Seflab account (Website page) -->
+  <script src="https://app.seflab.com/sef.js" data-site="fome-de-amor" defer></script>
 </head>
 <body>
 
@@ -147,14 +149,14 @@
     </div>
   </nav>
 
-  <section class="hero">
+  <section class="hero" data-seflab-section="restaurante.s1">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-content">
-      <div class="hero-badge fade-in"><i class="fa-solid fa-utensils"></i>&nbsp; Alimentação</div>
-      <div class="hero-icon fade-in fade-in-delay-1">🍽️</div>
-      <h1 class="hero-title fade-in fade-in-delay-2">Restaurante Comunitário</h1>
-      <p class="hero-subtitle fade-in fade-in-delay-3">Ninguém deve enfrentar o dia com fome</p>
+      <div class="hero-badge fade-in"><i class="fa-solid fa-utensils"></i>&nbsp; <sef-text data-seflab="restaurante.s1.span1">Alimentação</sef-text></div>
+      <div class="hero-icon fade-in fade-in-delay-1" data-seflab="restaurante.s1.div1">🍽️</div>
+      <h1 class="hero-title fade-in fade-in-delay-2" data-seflab="restaurante.s1.h11">Restaurante Comunitário</h1>
+      <p class="hero-subtitle fade-in fade-in-delay-3" data-seflab="restaurante.s1.p1">Ninguém deve enfrentar o dia com fome</p>
     </div>
   </section>
 
@@ -169,104 +171,104 @@
     </div>
   </div>
 
-  <section class="section">
+  <section class="section" data-seflab-section="restaurante.s2">
     <div class="container">
-      <span class="section-tag fade-in"><i class="fa-solid fa-circle-dot"></i>&nbsp; Conheça</span>
-      <h2 class="section-title fade-in fade-in-delay-1">Sobre o Projeto</h2>
-      <div class="description-text fade-in fade-in-delay-2">
-        <p>Nosso Restaurante Comunitário nasceu com uma missão: cuidar de pessoas através do alimento e do amor. Aqui, acreditamos que ninguém deve enfrentar o dia com fome — por isso, oferecemos gratuitamente refeições todos os dias.</p>
-        <p>Servimos café da manhã, almoço, café da tarde e jantar, preparados com dedicação, respeito e carinho por cada pessoa que passa por nossas portas. Mais do que refeições, oferecemos dignidade, acolhimento e esperança.</p>
-        <p>Este é um lugar onde todos são bem-vindos, sem distinção. Um espaço de cuidado, comunhão e solidariedade, onde cada prato servido carrega a intenção de transformar vidas e fortalecer nossa comunidade.</p>
-        <p>Juntos, seguimos fazendo a diferença — uma refeição de cada vez.</p>
+      <span class="section-tag fade-in"><i class="fa-solid fa-circle-dot"></i>&nbsp; <sef-text data-seflab="restaurante.s2.span1">Conheça</sef-text></span>
+      <h2 class="section-title fade-in fade-in-delay-1" data-seflab="restaurante.s2.h21">Sobre o Projeto</h2>
+      <div class="description-text fade-in fade-in-delay-2" data-seflab-list="restaurante.s2.list1">
+        <p data-seflab-item data-seflab-field="text">Nosso Restaurante Comunitário nasceu com uma missão: cuidar de pessoas através do alimento e do amor. Aqui, acreditamos que ninguém deve enfrentar o dia com fome — por isso, oferecemos gratuitamente refeições todos os dias.</p>
+        <p data-seflab-item data-seflab-field="text">Servimos café da manhã, almoço, café da tarde e jantar, preparados com dedicação, respeito e carinho por cada pessoa que passa por nossas portas. Mais do que refeições, oferecemos dignidade, acolhimento e esperança.</p>
+        <p data-seflab-item data-seflab-field="text">Este é um lugar onde todos são bem-vindos, sem distinção. Um espaço de cuidado, comunhão e solidariedade, onde cada prato servido carrega a intenção de transformar vidas e fortalecer nossa comunidade.</p>
+        <p data-seflab-item data-seflab-field="text">Juntos, seguimos fazendo a diferença — uma refeição de cada vez.</p>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section section-alt" data-seflab-section="restaurante.s3">
     <div class="container">
-      <span class="section-tag fade-in"><i class="fa-solid fa-clock"></i>&nbsp; Cardápio Diário</span>
-      <h2 class="section-title fade-in fade-in-delay-1">Refeições Oferecidas</h2>
-      <div class="team-grid">
-        <div class="team-card fade-in">
+      <span class="section-tag fade-in"><i class="fa-solid fa-clock"></i>&nbsp; <sef-text data-seflab="restaurante.s3.span1">Cardápio Diário</sef-text></span>
+      <h2 class="section-title fade-in fade-in-delay-1" data-seflab="restaurante.s3.h21">Refeições Oferecidas</h2>
+      <div class="team-grid" data-seflab-list="restaurante.s3.list1">
+        <div class="team-card fade-in" data-seflab-item>
           <div class="team-card-icon"><i class="fa-solid fa-mug-hot"></i></div>
-          <div class="team-card-role">Manhã</div>
-          <div class="team-card-name">Café da Manhã</div>
+          <div class="team-card-role" data-seflab-field="label">Manhã</div>
+          <div class="team-card-name" data-seflab-field="label2">Café da Manhã</div>
         </div>
-        <div class="team-card fade-in fade-in-delay-1">
+        <div class="team-card fade-in fade-in-delay-1" data-seflab-item>
           <div class="team-card-icon"><i class="fa-solid fa-bowl-food"></i></div>
-          <div class="team-card-role">Meio-Dia</div>
-          <div class="team-card-name">Almoço</div>
+          <div class="team-card-role" data-seflab-field="label">Meio-Dia</div>
+          <div class="team-card-name" data-seflab-field="label2">Almoço</div>
         </div>
-        <div class="team-card fade-in fade-in-delay-2">
+        <div class="team-card fade-in fade-in-delay-2" data-seflab-item>
           <div class="team-card-icon"><i class="fa-solid fa-cookie"></i></div>
-          <div class="team-card-role">Tarde</div>
-          <div class="team-card-name">Café da Tarde</div>
+          <div class="team-card-role" data-seflab-field="label">Tarde</div>
+          <div class="team-card-name" data-seflab-field="label2">Café da Tarde</div>
         </div>
-        <div class="team-card fade-in fade-in-delay-3">
+        <div class="team-card fade-in fade-in-delay-3" data-seflab-item>
           <div class="team-card-icon"><i class="fa-solid fa-moon"></i></div>
-          <div class="team-card-role">Noite</div>
-          <div class="team-card-name">Jantar</div>
+          <div class="team-card-role" data-seflab-field="label">Noite</div>
+          <div class="team-card-name" data-seflab-field="label2">Jantar</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section-dark">
+  <section class="section section-dark" data-seflab-section="restaurante.s4">
     <div class="container">
-      <span class="section-tag fade-in"><i class="fa-solid fa-circle-info"></i>&nbsp; Informações</span>
-      <h2 class="section-title light fade-in fade-in-delay-1">Como Funciona</h2>
-      <div class="how-grid">
-        <div class="how-card fade-in">
+      <span class="section-tag fade-in"><i class="fa-solid fa-circle-info"></i>&nbsp; <sef-text data-seflab="restaurante.s4.span1">Informações</sef-text></span>
+      <h2 class="section-title light fade-in fade-in-delay-1" data-seflab="restaurante.s4.h21">Como Funciona</h2>
+      <div class="how-grid" data-seflab-list="restaurante.s4.list1">
+        <div class="how-card fade-in" data-seflab-item>
           <div class="how-card-icon"><i class="fa-solid fa-calendar-days"></i></div>
-          <div class="how-card-title">Funcionamento</div>
-          <div class="how-card-value">Todos os dias</div>
+          <div class="how-card-title" data-seflab-field="label">Funcionamento</div>
+          <div class="how-card-value" data-seflab-field="label2">Todos os dias</div>
         </div>
-        <div class="how-card fade-in fade-in-delay-1">
+        <div class="how-card fade-in fade-in-delay-1" data-seflab-item>
           <div class="how-card-icon"><i class="fa-solid fa-users"></i></div>
-          <div class="how-card-title">Público</div>
-          <div class="how-card-value">Todos são bem-vindos, sem distinção</div>
+          <div class="how-card-title" data-seflab-field="label">Público</div>
+          <div class="how-card-value" data-seflab-field="label2">Todos são bem-vindos, sem distinção</div>
         </div>
-        <div class="how-card fade-in fade-in-delay-2">
+        <div class="how-card fade-in fade-in-delay-2" data-seflab-item>
           <div class="how-card-icon"><i class="fa-solid fa-utensils"></i></div>
-          <div class="how-card-title">Refeições</div>
-          <div class="how-card-value">4 por dia — manhã, almoço, tarde e jantar</div>
+          <div class="how-card-title" data-seflab-field="label">Refeições</div>
+          <div class="how-card-value" data-seflab-field="label2">4 por dia — manhã, almoço, tarde e jantar</div>
         </div>
-        <div class="how-card fade-in fade-in-delay-3">
+        <div class="how-card fade-in fade-in-delay-3" data-seflab-item>
           <div class="how-card-icon"><i class="fa-solid fa-location-dot"></i></div>
-          <div class="how-card-title">Local</div>
-          <div class="how-card-value">Guaramirim, SC</div>
+          <div class="how-card-title" data-seflab-field="label">Local</div>
+          <div class="how-card-value" data-seflab-field="label2">Guaramirim, SC</div>
         </div>
-        <div class="how-card fade-in fade-in-delay-4">
+        <div class="how-card fade-in fade-in-delay-4" data-seflab-item>
           <div class="how-card-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
-          <div class="how-card-title">Custo</div>
-          <div class="how-card-value">100% Gratuito</div>
+          <div class="how-card-title" data-seflab-field="label">Custo</div>
+          <div class="how-card-value" data-seflab-field="label2">100% Gratuito</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="donation-section">
+  <section class="donation-section" data-seflab-section="restaurante.s5">
     <div class="container">
       <div class="donation-box">
-        <span class="section-tag fade-in"><i class="fa-solid fa-heart"></i>&nbsp; Apoie</span>
-        <h2 class="section-title fade-in fade-in-delay-1">Faça uma Doação</h2>
-        <p style="color:var(--gray-500);font-size:.95rem;margin-bottom:0;" class="fade-in fade-in-delay-2">
+        <span class="section-tag fade-in"><i class="fa-solid fa-heart"></i>&nbsp; <sef-text data-seflab="restaurante.s5.span1">Apoie</sef-text></span>
+        <h2 class="section-title fade-in fade-in-delay-1" data-seflab="restaurante.s5.h21">Faça uma Doação</h2>
+        <p style="color:var(--gray-500);font-size:.95rem;margin-bottom:0;" class="fade-in fade-in-delay-2" data-seflab="restaurante.s5.p1">
           Sua contribuição garante que ninguém durma com fome em nossa comunidade.
         </p>
         <div class="pix-card fade-in fade-in-delay-3">
           <div class="pix-card-title">
             <i class="fa-solid fa-qrcode" style="color:var(--red);"></i>
-            Chave PIX — CNPJ
+            <sef-text data-seflab="restaurante.s5.span2">Chave PIX — CNPJ</sef-text>
           </div>
           <div class="pix-cnpj-row">
-            <span class="pix-cnpj-number" id="pixKey">22064266000130</span>
+            <span class="pix-cnpj-number" id="pixKey" data-seflab="restaurante.s5.span3">22064266000130</span>
             <button class="copy-btn" id="copyBtn" onclick="copyPix()" aria-label="Copiar chave PIX">
               <i class="fa-solid fa-copy"></i> Copiar
             </button>
           </div>
           <p class="pix-note">
             <i class="fa-solid fa-circle-info"></i>
-            Abra o aplicativo do seu banco, selecione PIX e cole a chave CNPJ acima. Toda doação vai diretamente para o Projeto Fome de Amor.
+            <sef-text data-seflab="restaurante.s5.span4">Abra o aplicativo do seu banco, selecione PIX e cole a chave CNPJ acima. Toda doação vai diretamente para o Projeto Fome de Amor.</sef-text>
           </p>
         </div>
       </div>
