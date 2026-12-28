@@ -1056,7 +1056,7 @@
   <!-- ============================================================
        HERO
   ============================================================ -->
-  <section id="hero" aria-label="Início">
+  <section id="hero" aria-label="Início" data-seflab-section="home.hero">
     <!-- ECG heartbeat animation -->
     <canvas id="ecgCanvas" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
     <div class="hero-content">
@@ -1065,26 +1065,26 @@
         <i class="fa-solid fa-church"></i>&nbsp; <span data-seflab="home.hero.place">Guaramirim · SC · Brasil</span>
       </span>
       <p data-seflab="home.hero.motto" class="hero-subtitle fade-in fade-in-delay-2">Servindo em Amor</p>
-      <div class="hero-btns fade-in fade-in-delay-4">
-        <a href="#projetos" class="btn btn-primary">
+      <div class="hero-btns fade-in fade-in-delay-4" data-seflab-list="home.hero.list1">
+        <a href="#projetos" class="btn btn-primary" data-seflab-item>
           <i class="fa-solid fa-hands-holding-child"></i>
-          Conheça Nossos Projetos
+          <sef-text data-seflab-field="button">Conheça Nossos Projetos</sef-text>
         </a>
-        <a href="#agenda" class="btn btn-outline-white">
+        <a href="#agenda" class="btn btn-outline-white" data-seflab-item>
           <i class="fa-solid fa-calendar-days"></i>
-          Agenda
+          <sef-text data-seflab-field="button">Agenda</sef-text>
         </a>
-        <a href="#doacao" class="btn btn-outline-white">
+        <a href="#doacao" class="btn btn-outline-white" data-seflab-item>
           <i class="fa-solid fa-heart"></i>
-          Faça uma Doação
+          <sef-text data-seflab-field="button">Faça uma Doação</sef-text>
         </a>
-        <a href="bases.html" class="btn btn-outline-white">
+        <a href="bases.html" class="btn btn-outline-white" data-seflab-item data-seflab-field-href="page">
           <i class="fa-solid fa-location-dot"></i>
-          Nossas Bases
+          <sef-text data-seflab-field="button">Nossas Bases</sef-text>
         </a>
-        <a href="de-casa-em-casa.html" class="btn btn-outline-white">
+        <a href="de-casa-em-casa.html" class="btn btn-outline-white" data-seflab-item data-seflab-field-href="page">
           <i class="fa-solid fa-house"></i>
-          De Casa em Casa
+          <sef-text data-seflab-field="button">De Casa em Casa</sef-text>
         </a>
       </div>
     </div>
@@ -1096,13 +1096,13 @@
   <!-- ============================================================
        QUEM SOMOS
   ============================================================ -->
-  <section id="quem-somos" aria-labelledby="quem-somos-title">
+  <section id="quem-somos" aria-labelledby="quem-somos-title" data-seflab-section="home.quem-somos">
     <div class="container">
       <div class="quem-somos-grid">
 
         <div class="quem-somos-text fade-in">
           <span class="section-tag">
-            <i class="fa-solid fa-circle-dot"></i>&nbsp; Nossa História
+            <i class="fa-solid fa-circle-dot"></i>&nbsp; <sef-text data-seflab="home.quem-somos.span1">Nossa História</sef-text>
           </span>
           <h2 data-seflab="home.about.title" class="section-title" id="quem-somos-title">Quem Somos</h2>
           <p data-seflab="home.about.text1">
@@ -1126,7 +1126,7 @@
           </blockquote>
           <div style="margin-top:2rem;">
             <a href="#projetos" class="btn btn-primary">
-              Ver nossos projetos <i class="fa-solid fa-arrow-right"></i>
+              <sef-text data-seflab="home.quem-somos.a1">Ver nossos projetos</sef-text> <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
         </div>
@@ -1153,99 +1153,99 @@
   <!-- ============================================================
        NOSSOS PROJETOS
   ============================================================ -->
-  <section id="projetos" aria-labelledby="projetos-title">
+  <section id="projetos" aria-labelledby="projetos-title" data-seflab-section="home.projetos">
     <div class="container">
 
       <div class="projetos-header fade-in">
         <span class="section-tag">
-          <i class="fa-solid fa-circle-dot"></i>&nbsp; O que fazemos
+          <i class="fa-solid fa-circle-dot"></i>&nbsp; <sef-text data-seflab="home.projetos.span1">O que fazemos</sef-text>
         </span>
-        <h2 class="section-title" id="projetos-title">Nossos Projetos</h2>
-        <p class="section-subtitle">
+        <h2 class="section-title" id="projetos-title" data-seflab="home.projetos.h21">Nossos Projetos</h2>
+        <p class="section-subtitle" data-seflab="home.projetos.p1">
           Sete frentes de amor em ação — transformando vidas na prática, todos os dias.
         </p>
       </div>
 
-      <div class="projetos-grid">
+      <div class="projetos-grid" data-seflab-list="home.projetos.list1">
 
-        <a href="projetos/amorkids.html" class="projeto-card fade-in fade-in-delay-1" style="text-decoration:none;cursor:pointer;">
+        <a href="projetos/amorkids.html" class="projeto-card fade-in fade-in-delay-1" style="text-decoration:none;cursor:pointer;" data-seflab-item data-seflab-field-href="page">
           <div class="projeto-card-body">
-            <img src="amorkids.jpg" alt="AmorKids" style="width:110px;height:110px;object-fit:contain;margin:0 auto 1rem;display:block;" />
-            <h3 class="projeto-title">AmorKids</h3>
-            <p class="projeto-desc">
+            <img src="amorkids.jpg" alt="AmorKids" style="width:110px;height:110px;object-fit:contain;margin:0 auto 1rem;display:block;"  data-seflab-field-src="photo"/>
+            <h3 class="projeto-title" data-seflab-field="title">AmorKids</h3>
+            <p class="projeto-desc" data-seflab-field="text">
               Contra turno escolar para 25 crianças carentes. Atividades educativas toda segunda,
               terça e quarta-feira à tarde.
             </p>
-            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> Saiba mais</span>
+            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> <sef-text data-seflab-field="text2">Saiba mais</sef-text></span>
           </div>
         </a>
 
-        <a href="projetos/fome-de-bola.html" class="projeto-card fade-in fade-in-delay-2" style="text-decoration:none;cursor:pointer;">
+        <a href="projetos/fome-de-bola.html" class="projeto-card fade-in fade-in-delay-2" style="text-decoration:none;cursor:pointer;" data-seflab-item data-seflab-field-href="page">
           <div class="projeto-card-body">
-            <img src="fomedebola.jpg" alt="Fome de Bola" style="width:110px;height:110px;object-fit:contain;margin:0 auto 1rem;display:block;" />
-            <h3 class="projeto-title">Fome de Bola</h3>
-            <p class="projeto-desc">
+            <img src="fomedebola.jpg" alt="Fome de Bola" style="width:110px;height:110px;object-fit:contain;margin:0 auto 1rem;display:block;"  data-seflab-field-src="photo"/>
+            <h3 class="projeto-title" data-seflab-field="title">Fome de Bola</h3>
+            <p class="projeto-desc" data-seflab-field="text">
               Escola de futebol gratuita para 60 crianças no Bairro Corticeira,
               todos os sábados pela manhã.
             </p>
-            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> Saiba mais</span>
+            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> <sef-text data-seflab-field="text2">Saiba mais</sef-text></span>
           </div>
         </a>
 
-        <a href="projetos/talmidim.html" class="projeto-card fade-in fade-in-delay-3" style="text-decoration:none;cursor:pointer;">
+        <a href="projetos/talmidim.html" class="projeto-card fade-in fade-in-delay-3" style="text-decoration:none;cursor:pointer;" data-seflab-item data-seflab-field-href="page">
           <div class="projeto-card-body">
-            <img src="talmidim.jpg" alt="Talmidim" style="width:110px;height:110px;object-fit:contain;margin:0 auto 1rem;display:block;" />
-            <h3 class="projeto-title">Talmidim</h3>
-            <p class="projeto-desc">
+            <img src="talmidim.jpg" alt="Talmidim" style="width:110px;height:110px;object-fit:contain;margin:0 auto 1rem;display:block;"  data-seflab-field-src="photo"/>
+            <h3 class="projeto-title" data-seflab-field="title">Talmidim</h3>
+            <p class="projeto-desc" data-seflab-field="text">
               Projeto de disciplina e valores para 60 crianças,
               quinzenalmente aos sábados à tarde.
             </p>
-            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> Saiba mais</span>
+            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> <sef-text data-seflab-field="text2">Saiba mais</sef-text></span>
           </div>
         </a>
 
-        <a href="projetos/restaurante-comunitario.html" class="projeto-card fade-in fade-in-delay-4" style="text-decoration:none;cursor:pointer;">
+        <a href="projetos/restaurante-comunitario.html" class="projeto-card fade-in fade-in-delay-4" style="text-decoration:none;cursor:pointer;" data-seflab-item data-seflab-field-href="page">
           <div class="projeto-card-body">
             <span class="projeto-icon" aria-hidden="true"></span>
-            <h3 class="projeto-title">Restaurante Comunitário</h3>
-            <p class="projeto-desc">
+            <h3 class="projeto-title" data-seflab-field="title">Restaurante Comunitário</h3>
+            <p class="projeto-desc" data-seflab-field="text">
               Servimos café da manhã, almoço, café da tarde e jantar todos os dias, gratuitamente.
             </p>
-            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> Saiba mais</span>
+            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> <sef-text data-seflab-field="text2">Saiba mais</sef-text></span>
           </div>
         </a>
 
-        <a href="projetos/casa-de-passagem.html" class="projeto-card fade-in fade-in-delay-5" style="text-decoration:none;cursor:pointer;">
+        <a href="projetos/casa-de-passagem.html" class="projeto-card fade-in fade-in-delay-5" style="text-decoration:none;cursor:pointer;" data-seflab-item data-seflab-field-href="page">
           <div class="projeto-card-body">
             <span class="projeto-icon" aria-hidden="true"></span>
-            <h3 class="projeto-title">Casa de Passagem</h3>
-            <p class="projeto-desc">
+            <h3 class="projeto-title" data-seflab-field="title">Casa de Passagem</h3>
+            <p class="projeto-desc" data-seflab-field="text">
               Acolhimento para homens e mulheres em vulnerabilidade, com equipe de assistência social,
               psicólogos, enfermeiros e fisioterapeutas.
             </p>
-            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> Saiba mais</span>
+            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> <sef-text data-seflab-field="text2">Saiba mais</sef-text></span>
           </div>
         </a>
 
-        <a href="projetos/padaria-solidaria.html" class="projeto-card fade-in fade-in-delay-6" style="text-decoration:none;cursor:pointer;">
+        <a href="projetos/padaria-solidaria.html" class="projeto-card fade-in fade-in-delay-6" style="text-decoration:none;cursor:pointer;" data-seflab-item data-seflab-field-href="page">
           <div class="projeto-card-body">
             <span class="projeto-icon" aria-hidden="true"></span>
-            <h3 class="projeto-title">Padaria Solidária</h3>
-            <p class="projeto-desc">
+            <h3 class="projeto-title" data-seflab-field="title">Padaria Solidária</h3>
+            <p class="projeto-desc" data-seflab-field="text">
               Produzimos o pão que alimenta todos os nossos projetos diariamente.
             </p>
-            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> Saiba mais</span>
+            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> <sef-text data-seflab-field="text2">Saiba mais</sef-text></span>
           </div>
         </a>
 
-        <a href="projetos/corrida-solidaria.html" class="projeto-card fade-in fade-in-delay-7" style="text-decoration:none;cursor:pointer;">
+        <a href="projetos/corrida-solidaria.html" class="projeto-card fade-in fade-in-delay-7" style="text-decoration:none;cursor:pointer;" data-seflab-item data-seflab-field-href="page">
           <div class="projeto-card-body">
             <span class="projeto-icon" aria-hidden="true"></span>
-            <h3 class="projeto-title">RUN DAY</h3>
-            <p class="projeto-desc">
+            <h3 class="projeto-title" data-seflab-field="title">RUN DAY</h3>
+            <p class="projeto-desc" data-seflab-field="text">
               Corrida solidária anual realizada em fevereiro, unindo comunidade e impacto social.
             </p>
-            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> Saiba mais</span>
+            <span style="display:inline-block;margin-top:.75rem;color:#cc0000;font-size:.85rem;font-weight:600;"><i class="fa-solid fa-arrow-right"></i> <sef-text data-seflab-field="text2">Saiba mais</sef-text></span>
           </div>
         </a>
 
@@ -1253,18 +1253,18 @@
 
       <!-- VÍDEOS -->
       <div style="margin-top:4rem;">
-        <h3 style="text-align:center;color:#fff;font-size:1.4rem;font-weight:700;margin-bottom:2rem;">Veja em Ação</h3>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;">
-          <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.4);">
-            <p style="text-align:center;color:#fff;font-weight:600;padding:.75rem 0 .5rem;font-size:.95rem;">AmorKids</p>
+        <h3 style="text-align:center;color:#fff;font-size:1.4rem;font-weight:700;margin-bottom:2rem;" data-seflab="home.projetos.h31">Veja em Ação</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;" data-seflab-list="home.projetos.list2">
+          <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.4);" data-seflab-item>
+            <p style="text-align:center;color:#fff;font-weight:600;padding:.75rem 0 .5rem;font-size:.95rem;" data-seflab-field="text">AmorKids</p>
             <iframe width="100%" height="200" src="https://www.youtube.com/embed/zc9GLAtRMTk" title="AmorKids" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:block;"></iframe>
           </div>
-          <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.4);">
-            <p style="text-align:center;color:#fff;font-weight:600;padding:.75rem 0 .5rem;font-size:.95rem;">Talmidim</p>
+          <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.4);" data-seflab-item>
+            <p style="text-align:center;color:#fff;font-weight:600;padding:.75rem 0 .5rem;font-size:.95rem;" data-seflab-field="text">Talmidim</p>
             <iframe width="100%" height="200" src="https://www.youtube.com/embed/dSYEKCJn68c" title="Talmidim" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:block;"></iframe>
           </div>
-          <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.4);">
-            <p style="text-align:center;color:#fff;font-weight:600;padding:.75rem 0 .5rem;font-size:.95rem;">Restaurante Comunitário</p>
+          <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.4);" data-seflab-item>
+            <p style="text-align:center;color:#fff;font-weight:600;padding:.75rem 0 .5rem;font-size:.95rem;" data-seflab-field="text">Restaurante Comunitário</p>
             <iframe width="100%" height="200" src="https://www.youtube.com/embed/QygPg_ftZbs" title="Restaurante Comunitário" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:block;"></iframe>
           </div>
         </div>
@@ -1276,16 +1276,35 @@
   <!-- ============================================================
        AGENDA
   ============================================================ -->
-  <section id="agenda" aria-labelledby="agenda-title" style="background:#f9f9f9;padding:5rem 0;">
+  <section id="agenda" aria-labelledby="agenda-title" style="background:#f9f9f9;padding:5rem 0;" data-seflab-section="home.agenda">
     <div class="container">
       <div style="text-align:center;margin-bottom:3rem;">
-        <span style="display:inline-block;background:rgba(204,0,0,.1);color:#cc0000;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.4rem 1rem;border-radius:50px;border:1px solid rgba(204,0,0,.2);margin-bottom:1rem;"><i class="fa-solid fa-calendar-days"></i>&nbsp; Programação</span>
-        <h2 id="agenda-title" style="font-size:2rem;font-weight:800;color:#1a1a1a;margin-bottom:.75rem;">Agenda</h2>
-        <p style="color:#666;max-width:500px;margin:0 auto;">Venha participar! Todas as atividades são abertas à comunidade.</p>
+        <span style="display:inline-block;background:rgba(204,0,0,.1);color:#cc0000;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.4rem 1rem;border-radius:50px;border:1px solid rgba(204,0,0,.2);margin-bottom:1rem;"><i class="fa-solid fa-calendar-days"></i>&nbsp; <sef-text data-seflab="home.agenda.span1">Programação</sef-text></span>
+        <h2 id="agenda-title" style="font-size:2rem;font-weight:800;color:#1a1a1a;margin-bottom:.75rem;" data-seflab="home.agenda.h21">Agenda</h2>
+        <p style="color:#666;max-width:500px;margin:0 auto;" data-seflab="home.agenda.p1">Venha participar! Todas as atividades são abertas à comunidade.</p>
+      </div>
+
+      <!-- PRÓXIMOS EVENTOS: vêm da aba Eventos da conta Seflab (aparece só quando há evento) -->
+      <div data-seflab-feed-wrap style="display:none;margin-bottom:2.5rem;">
+        <div data-seflab-feed="events" data-seflab-limit="6" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;">
+          <div data-seflab-item style="border-radius:16px;color:#fff;position:relative;overflow:hidden;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 12px 35px rgba(0,0,0,0.25);background:linear-gradient(135deg,#1a1a1a 0%,#3d0000 100%);">
+            <img data-seflab-field-src="photo" data-seflab-field-hide="hasPhoto" src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;" />
+            <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.9) 55%, rgba(0,0,0,.25) 100%);z-index:1;"></div>
+            <div style="position:absolute;top:1rem;left:1rem;z-index:2;background:#cc0000;border-radius:12px;padding:.45rem .7rem;text-align:center;line-height:1;box-shadow:0 4px 12px rgba(204,0,0,0.35);">
+              <div data-seflab-field="day" style="font-size:1.4rem;font-weight:800;"></div>
+              <div data-seflab-field="month" style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;"></div>
+            </div>
+            <div style="position:relative;z-index:2;padding:1.5rem;">
+              <h3 data-seflab-field="title" style="font-size:1.5rem;font-weight:800;margin-bottom:.35rem;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.6);"></h3>
+              <div data-seflab-field="when" style="font-size:.9rem;font-weight:700;color:rgba(255,255,255,.95);margin-bottom:.4rem;"></div>
+              <div data-seflab-field="description" style="font-size:.85rem;color:rgba(255,255,255,.8);line-height:1.35;"></div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- EVENTO PRINCIPAL: RETIRO DE CASAIS -->
-      <div style="border-radius:18px;margin-bottom:3rem;color:#fff;position:relative;overflow:hidden;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 20px 40px rgba(0,0,0,0.15);">
+      <div data-seflab-section="home.main" style="border-radius:18px;margin-bottom:3rem;color:#fff;position:relative;overflow:hidden;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 20px 40px rgba(0,0,0,0.15);">
         <img data-seflab-src="home.main.photo" src="retiro-casais-2026.jpg" alt="Retiro de Casais Desfrute 2026" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;" />
         <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.92) 50%, rgba(0,0,0,.2) 100%);z-index:1;"></div>
         <div style="position:relative;z-index:2;padding:2.5rem;">
@@ -1313,14 +1332,14 @@
       </div>
 
       <!-- FEIJOADA SOLIDÁRIA - AGOSTO -->
-      <div style="border-radius:16px;margin-bottom:2.5rem;color:#fff;position:relative;overflow:hidden;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 12px 35px rgba(0,0,0,0.25);">
+      <div data-seflab-section="home.next" style="border-radius:16px;margin-bottom:2.5rem;color:#fff;position:relative;overflow:hidden;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 12px 35px rgba(0,0,0,0.25);">
         <!-- Imagem da feijoada como fundo -->
         <img data-seflab-src="home.next.photo" src="feijoada-solidaria-2026.jpg" alt="Feijoada Solidária 08 de Agosto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;" />
         <!-- Overlay escuro para legibilidade -->
         <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.88) 60%, rgba(0,0,0,.3) 100%);z-index:1;"></div>
         
         <!-- Badge "PRÓXIMO EVENTO" -->
-        <div style="position:absolute;top:1.2rem;right:1.2rem;background:rgba(204,0,0,.95);backdrop-filter:blur(4px);border-radius:50px;padding:.5rem 1rem;font-size:.75rem;font-weight:700;z-index:2;box-shadow:0 4px 12px rgba(204,0,0,0.4);">
+        <div style="position:absolute;top:1.2rem;right:1.2rem;background:rgba(204,0,0,.95);backdrop-filter:blur(4px);border-radius:50px;padding:.5rem 1rem;font-size:.75rem;font-weight:700;z-index:2;box-shadow:0 4px 12px rgba(204,0,0,0.4);" data-seflab="home.agenda.div1">
           📅 PRÓXIMO EVENTO
         </div>
         
@@ -1329,7 +1348,7 @@
           <div class="feijoada-layout">
             
             <!-- Emoji -->
-            <div class="feijoada-emoji" style="font-size:2.8rem;text-shadow:0 2px 8px rgba(0,0,0,.5);">🍽️</div>
+            <div class="feijoada-emoji" style="font-size:2.8rem;text-shadow:0 2px 8px rgba(0,0,0,.5);" data-seflab="home.agenda.div2">🍽️</div>
             
             <!-- Conteúdo principal -->
             <div class="feijoada-info">
@@ -1345,8 +1364,8 @@
             
             <!-- Botão de contato -->
             <div class="feijoada-button" style="margin-top:1rem;">
-              <a href="tel:4799995258" style="display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:rgba(255,255,255,.95);color:#8b5a00;padding:.75rem 1rem;border-radius:50px;font-weight:700;font-size:.8rem;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .2s;width:100%;max-width:220px;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                <i class="fa-solid fa-phone"></i> (47) 99995-5258
+              <a href="tel:4799995258" style="display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:rgba(255,255,255,.95);color:#8b5a00;padding:.75rem 1rem;border-radius:50px;font-weight:700;font-size:.8rem;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .2s;width:100%;max-width:220px;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" data-seflab-href="home.agenda.link1">
+                <i class="fa-solid fa-phone"></i> <sef-text data-seflab="home.agenda.a1">(47) 99995-5258</sef-text>
               </a>
             </div>
             
@@ -1407,66 +1426,66 @@
       <div style="border-radius:14px;background:linear-gradient(135deg,#1a1a1a,#2d0000);padding:1.75rem 2rem;margin-bottom:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;box-shadow:0 4px 20px rgba(0,0,0,.15);">
         <div>
           <div style="font-size:1.75rem;margin-bottom:.5rem;">🏠</div>
-          <div style="font-weight:800;color:#fff;font-size:1.15rem;margin-bottom:.2rem;">De Casa em Casa</div>
+          <div style="font-weight:800;color:#fff;font-size:1.15rem;margin-bottom:.2rem;" data-seflab="home.agenda.div3">De Casa em Casa</div>
           <div data-seflab="home.homes.text" style="font-size:.85rem;color:rgba(255,255,255,.6);">Pequenos grupos nos lares &nbsp;&bull;&nbsp; Toda terça 19h30</div>
         </div>
         <a href="de-casa-em-casa.html" style="display:inline-flex;align-items:center;gap:.5rem;background:#cc0000;color:white;padding:.75rem 1.5rem;border-radius:50px;font-weight:700;font-size:.88rem;text-decoration:none;white-space:nowrap;">
-          <i class="fa-solid fa-location-dot"></i> Encontrar meu grupo
+          <i class="fa-solid fa-location-dot"></i> <sef-text data-seflab="home.agenda.a2">Encontrar meu grupo</sef-text>
         </a>
       </div>
 
       <!-- PROGRAMAÇÃO REGULAR -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;" data-seflab-list="home.agenda.list1">
 
         <!-- Culto -->
-        <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.12);position:relative;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.12);position:relative;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;" data-seflab-item>
           <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a1a1a 0%,#3d0000 100%);z-index:0;"></div>
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:.08;z-index:0;"></div>
           <div style="position:relative;z-index:1;padding:1.5rem;">
             <div style="font-size:2rem;margin-bottom:.4rem;"></div>
-            <div style="font-weight:800;color:#fff;font-size:1rem;">Culto</div>
-            <div style="font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:.5rem;">Todo domingo</div>
-            <div style="color:#ff4444;font-weight:700;font-size:1.2rem;">19h00</div>
-            <div style="font-size:.78rem;color:rgba(255,255,255,.5);margin-top:.3rem;">Sede — Guaramirim</div>
+            <div style="font-weight:800;color:#fff;font-size:1rem;" data-seflab-field="label">Culto</div>
+            <div style="font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:.5rem;" data-seflab-field="label2">Todo domingo</div>
+            <div style="color:#ff4444;font-weight:700;font-size:1.2rem;" data-seflab-field="label3">19h00</div>
+            <div style="font-size:.78rem;color:rgba(255,255,255,.5);margin-top:.3rem;" data-seflab-field="label4">Sede — Guaramirim</div>
           </div>
         </div>
 
         <!-- Domingo com Deus -->
-        <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.12);position:relative;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.12);position:relative;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;" data-seflab-item>
           <div style="position:absolute;inset:0;background:linear-gradient(135deg,#c47a00 0%,#7a3d00 100%);z-index:0;"></div>
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:.12;z-index:0;"></div>
           <div style="position:relative;z-index:1;padding:1.5rem;">
             <div style="font-size:2rem;margin-bottom:.4rem;"></div>
-            <div style="font-weight:800;color:#fff;font-size:1rem;">Domingo com Deus</div>
-            <div style="font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:.5rem;">1º domingo do mês</div>
-            <div style="color:#ffd700;font-weight:700;font-size:1.2rem;">9h00</div>
-            <div style="font-size:.78rem;color:rgba(255,255,255,.5);margin-top:.3rem;">Culto matutino especial</div>
+            <div style="font-weight:800;color:#fff;font-size:1rem;" data-seflab-field="label">Domingo com Deus</div>
+            <div style="font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:.5rem;" data-seflab-field="label2">1º domingo do mês</div>
+            <div style="color:#ffd700;font-weight:700;font-size:1.2rem;" data-seflab-field="label3">9h00</div>
+            <div style="font-size:.78rem;color:rgba(255,255,255,.5);margin-top:.3rem;" data-seflab-field="label4">Culto matutino especial</div>
           </div>
         </div>
 
         <!-- Culto de Mulheres -->
-        <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.12);position:relative;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.12);position:relative;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;" data-seflab-item>
           <div style="position:absolute;inset:0;background:linear-gradient(135deg,#8b1a4a 0%,#4a0a28 100%);z-index:0;"></div>
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:.12;z-index:0;"></div>
           <div style="position:relative;z-index:1;padding:1.5rem;">
             <div style="font-size:2rem;margin-bottom:.4rem;"></div>
-            <div style="font-weight:800;color:#fff;font-size:1rem;">Culto de Mulheres</div>
-            <div style="font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:.5rem;">1ª quinta do mês</div>
-            <div style="color:#ffb3d1;font-weight:700;font-size:1.2rem;">19h30</div>
-            <div style="font-size:.78rem;color:rgba(255,255,255,.5);margin-top:.3rem;">Comunhão e fé</div>
+            <div style="font-weight:800;color:#fff;font-size:1rem;" data-seflab-field="label">Culto de Mulheres</div>
+            <div style="font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:.5rem;" data-seflab-field="label2">1ª quinta do mês</div>
+            <div style="color:#ffb3d1;font-weight:700;font-size:1.2rem;" data-seflab-field="label3">19h30</div>
+            <div style="font-size:.78rem;color:rgba(255,255,255,.5);margin-top:.3rem;" data-seflab-field="label4">Comunhão e fé</div>
           </div>
         </div>
 
         <!-- Culto de Homens -->
-        <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.12);position:relative;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.12);position:relative;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;" data-seflab-item>
           <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a3a5c 0%,#0a1f35 100%);z-index:0;"></div>
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:.12;z-index:0;"></div>
           <div style="position:relative;z-index:1;padding:1.5rem;">
             <div style="font-size:2rem;margin-bottom:.4rem;"></div>
-            <div style="font-weight:800;color:#fff;font-size:1rem;">Culto de Homens</div>
-            <div style="font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:.5rem;">3ª quinta do mês</div>
-            <div style="color:#7ec8ff;font-weight:700;font-size:1.2rem;">19h30</div>
-            <div style="font-size:.78rem;color:rgba(255,255,255,.5);margin-top:.3rem;">Comunhão e fé</div>
+            <div style="font-weight:800;color:#fff;font-size:1rem;" data-seflab-field="label">Culto de Homens</div>
+            <div style="font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:.5rem;" data-seflab-field="label2">3ª quinta do mês</div>
+            <div style="color:#7ec8ff;font-weight:700;font-size:1.2rem;" data-seflab-field="label3">19h30</div>
+            <div style="font-size:.78rem;color:rgba(255,255,255,.5);margin-top:.3rem;" data-seflab-field="label4">Comunhão e fé</div>
           </div>
         </div>
 
@@ -1477,15 +1496,15 @@
   <!-- ============================================================
        DOAÇÃO
   ============================================================ -->
-  <section id="doacao" aria-labelledby="doacao-title">
+  <section id="doacao" aria-labelledby="doacao-title" data-seflab-section="home.doacao">
     <div class="container">
       <div class="doacao-inner">
 
         <div class="doacao-text fade-in">
           <span class="section-tag">
-            <i class="fa-solid fa-circle-dot"></i>&nbsp; Como Ajudar
+            <i class="fa-solid fa-circle-dot"></i>&nbsp; <sef-text data-seflab="home.doacao.span1">Como Ajudar</sef-text>
           </span>
-          <h2 class="section-title" id="doacao-title">Faça a<br>Diferença</h2>
+          <h2 class="section-title" id="doacao-title" data-seflab="home.doacao.h21">Faça a<br>Diferença</h2>
           <p data-seflab="home.give.text">
             Sua doação sustenta crianças, famílias e sonhos. Todo valor importa — e cada real
             investido aqui se torna alimento, educação e esperança.
@@ -1501,10 +1520,10 @@
 
           <div class="pix-box-title">
             <i class="fa-brands fa-pix"></i>
-            PIX para Doação
+            <sef-text data-seflab="home.doacao.span2">PIX para Doação</sef-text>
           </div>
 
-          <p class="pix-cnpj-label">Chave PIX — CNPJ</p>
+          <p class="pix-cnpj-label" data-seflab="home.doacao.p1">Chave PIX — CNPJ</p>
 
           <div class="pix-cnpj-row">
             <span data-seflab="home.give.pix" class="pix-cnpj-number" id="cnpjNumber">22.064.266/0001-30</span>
@@ -1516,25 +1535,25 @@
 
           <div class="pix-instructions">
             <i class="fa-solid fa-circle-info"></i>
-            <span>Abra seu banco, escolha PIX por CNPJ e cole o código acima.</span>
+            <span data-seflab="home.doacao.span3">Abra seu banco, escolha PIX por CNPJ e cole o código acima.</span>
           </div>
 
-          <div class="pix-steps">
-            <div class="pix-step">
-              <div class="pix-step-num">1</div>
-              <span>Abra o aplicativo do seu banco</span>
+          <div class="pix-steps" data-seflab-list="home.doacao.list1">
+            <div class="pix-step" data-seflab-item>
+              <div class="pix-step-num" data-seflab-field="label">1</div>
+              <span data-seflab-field="label2">Abra o aplicativo do seu banco</span>
             </div>
-            <div class="pix-step">
-              <div class="pix-step-num">2</div>
-              <span>Acesse a área PIX → <strong>Pagar</strong></span>
+            <div class="pix-step" data-seflab-item>
+              <div class="pix-step-num" data-seflab-field="label">2</div>
+              <span><sef-text data-seflab-field="text">Acesse a área PIX →</sef-text> <strong data-seflab-field="label2">Pagar</strong></span>
             </div>
-            <div class="pix-step">
-              <div class="pix-step-num">3</div>
-              <span>Escolha <strong>CNPJ</strong> como tipo de chave e cole o código</span>
+            <div class="pix-step" data-seflab-item>
+              <div class="pix-step-num" data-seflab-field="label">3</div>
+              <span><sef-text data-seflab-field="text">Escolha</sef-text> <strong data-seflab-field="label2">CNPJ</strong> <sef-text data-seflab-field="text2">como tipo de chave e cole o código</sef-text></span>
             </div>
-            <div class="pix-step">
-              <div class="pix-step-num">4</div>
-              <span>Confirme os dados e finalize. Obrigado!</span>
+            <div class="pix-step" data-seflab-item>
+              <div class="pix-step-num" data-seflab-field="label">4</div>
+              <span data-seflab-field="label2">Confirme os dados e finalize. Obrigado!</span>
             </div>
           </div>
 
@@ -1547,22 +1566,22 @@
   <!-- ============================================================
        CONTATO
   ============================================================ -->
-  <section id="contato" aria-labelledby="contato-title">
+  <section id="contato" aria-labelledby="contato-title" data-seflab-section="home.contato">
     <div class="container">
       <div class="contato-grid">
 
         <div class="contato-info fade-in">
           <span class="section-tag">
-            <i class="fa-solid fa-circle-dot"></i>&nbsp; Fale Conosco
+            <i class="fa-solid fa-circle-dot"></i>&nbsp; <sef-text data-seflab="home.contato.span1">Fale Conosco</sef-text>
           </span>
-          <h2 class="section-title" id="contato-title">Entre em<br>Contato</h2>
+          <h2 class="section-title" id="contato-title" data-seflab="home.contato.h21">Entre em<br>Contato</h2>
 
           <div class="contato-items">
 
             <div class="contato-item">
               <div class="contato-icon"><i class="fa-solid fa-location-dot"></i></div>
               <div class="contato-item-body">
-                <p class="contato-item-title">Endereço</p>
+                <p class="contato-item-title" data-seflab="home.contato.p1">Endereço</p>
                 <p class="contato-item-value" data-seflab="home.contact.address">
                   Rua Natal Deretti, Nova Esperança<br>
                   Guaramirim — SC
@@ -1578,10 +1597,10 @@
               </div>
             </a>
 
-            <a href="https://instagram.com/fomedeamor" target="_blank" rel="noopener noreferrer" class="contato-item" aria-label="Instagram do Projeto Fome de Amor">
+            <a href="https://instagram.com/fomedeamor" target="_blank" rel="noopener noreferrer" class="contato-item" aria-label="Instagram do Projeto Fome de Amor" data-seflab-href="home.contato.link1">
               <div class="contato-icon"><i class="fa-brands fa-instagram"></i></div>
               <div class="contato-item-body">
-                <p class="contato-item-title">Instagram</p>
+                <p class="contato-item-title" data-seflab="home.contato.p2">Instagram</p>
                 <p data-seflab="home.contact.instagram" class="contato-item-value">@fomedeamor</p>
               </div>
             </a>

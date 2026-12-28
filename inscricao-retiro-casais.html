@@ -168,6 +168,8 @@
 
     footer { background: #0d0d0d; color: white; text-align: center; padding: 2rem 1.25rem; font-size: .78rem; opacity: .5; }
   </style>
+  <!-- Seflab: the editable text, photos and links on this page come from Fome de Amor's Seflab account (Website page) -->
+  <script src="https://app.seflab.com/sef.js" data-site="fome-de-amor" defer></script>
 </head>
 <body>
 
@@ -180,31 +182,31 @@
   </nav>
 
   <!-- HERO -->
-  <div class="hero">
+  <div class="hero" data-seflab-section="retiro.hero">
     <div class="hero-img"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <div class="hero-eyebrow">Retiro de Casais 2026</div>
-      <h1 class="hero-title">Desfrute</h1>
-      <p class="hero-verse">Desfrute a vida com a mulher a quem você ama.</p>
-      <p class="hero-verse-ref">Eclesiastes 9:9</p>
-      <div class="hero-chips">
-        <div class="hero-chip"><i class="fa-solid fa-calendar-days"></i> 15 e 16 de Agosto</div>
-        <div class="hero-chip"><i class="fa-solid fa-location-dot"></i> Barra do Sul / SC</div>
-        <div class="hero-chip"><i class="fa-solid fa-users"></i> Vagas Limitadas</div>
+      <div class="hero-eyebrow" data-seflab="retiro.hero.div1">Retiro de Casais 2026</div>
+      <h1 class="hero-title" data-seflab="retiro.hero.h11">Desfrute</h1>
+      <p class="hero-verse" data-seflab="retiro.hero.p1">Desfrute a vida com a mulher a quem você ama.</p>
+      <p class="hero-verse-ref" data-seflab="retiro.hero.p2">Eclesiastes 9:9</p>
+      <div class="hero-chips" data-seflab-list="retiro.hero.list1">
+        <div class="hero-chip" data-seflab-item><i class="fa-solid fa-calendar-days"></i> <sef-text data-seflab-field="text">15 e 16 de Agosto</sef-text></div>
+        <div class="hero-chip" data-seflab-item><i class="fa-solid fa-location-dot"></i> <sef-text data-seflab-field="text">Barra do Sul / SC</sef-text></div>
+        <div class="hero-chip" data-seflab-item><i class="fa-solid fa-users"></i> <sef-text data-seflab-field="text">Vagas Limitadas</sef-text></div>
       </div>
     </div>
   </div>
 
   <!-- FORM -->
-  <div class="form-section">
+  <div class="form-section" data-seflab-section="retiro.form-section">
     <div class="form-wrap">
       <div class="form-card">
         <div class="form-card-header">
           <i class="fa-solid fa-heart"></i>
           <div>
-            <h2>Inscrição do Casal</h2>
-            <p>Vagas limitadas — garanta a sua agora</p>
+            <h2 data-seflab="retiro.form-section.h21">Inscrição do Casal</h2>
+            <p data-seflab="retiro.form-section.p1">Vagas limitadas — garanta a sua agora</p>
           </div>
         </div>
 
@@ -266,8 +268,8 @@
         <!-- SUCCESS -->
         <div class="success-card" id="successCard">
           <div class="success-icon">💑</div>
-          <h3>Inscrição Enviada!</h3>
-          <p>Sua inscrição foi enviada pelo WhatsApp. Aguarde o contato da equipe do Fome de Amor para confirmar sua reserva.</p>
+          <h3 data-seflab="retiro.form-section.h31">Inscrição Enviada!</h3>
+          <p data-seflab="retiro.form-section.p2">Sua inscrição foi enviada pelo WhatsApp. Aguarde o contato da equipe do Fome de Amor para confirmar sua reserva.</p>
           <button class="success-btn" onclick="window.location.href='index.html'">
             <i class="fa-solid fa-house"></i> Voltar ao Site
           </button>
@@ -277,33 +279,33 @@
   </div>
 
   <!-- INFO -->
-  <div class="info-section">
+  <div class="info-section" data-seflab-section="retiro.info-section">
     <div class="info-card">
-      <h3><i class="fa-solid fa-circle-check"></i> O que está incluído</h3>
-      <ul class="include-list">
-        <li><i class="fa-solid fa-bed"></i> Hospedagem — Hotel Bandeirantes, Barra do Sul/SC</li>
-        <li><i class="fa-solid fa-utensils"></i> Alimentação completa durante o retiro</li>
-        <li><i class="fa-solid fa-heart"></i> Programação especial para casais</li>
-        <li><i class="fa-solid fa-bible"></i> Momentos de palavra, oração e comunhão</li>
-        <li><i class="fa-solid fa-umbrella-beach"></i> Ambiente à beira-mar em Barra do Sul</li>
+      <h3><i class="fa-solid fa-circle-check"></i> <sef-text data-seflab="retiro.info-section.span1">O que está incluído</sef-text></h3>
+      <ul class="include-list" data-seflab-list="retiro.info-section.list1">
+        <li data-seflab-item><i class="fa-solid fa-bed"></i> <sef-text data-seflab-field="text">Hospedagem — Hotel Bandeirantes, Barra do Sul/SC</sef-text></li>
+        <li data-seflab-item><i class="fa-solid fa-utensils"></i> <sef-text data-seflab-field="text">Alimentação completa durante o retiro</sef-text></li>
+        <li data-seflab-item><i class="fa-solid fa-heart"></i> <sef-text data-seflab-field="text">Programação especial para casais</sef-text></li>
+        <li data-seflab-item><i class="fa-solid fa-bible"></i> <sef-text data-seflab-field="text">Momentos de palavra, oração e comunhão</sef-text></li>
+        <li data-seflab-item><i class="fa-solid fa-umbrella-beach"></i> <sef-text data-seflab-field="text">Ambiente à beira-mar em Barra do Sul</sef-text></li>
       </ul>
     </div>
 
     <div class="info-card">
-      <h3><i class="fa-solid fa-location-dot"></i> Local</h3>
-      <p style="font-size:.92rem;color:var(--gray-500);line-height:1.7;">
-        <strong style="color:var(--black);">Hotel Bandeirantes</strong><br>
+      <h3><i class="fa-solid fa-location-dot"></i> <sef-text data-seflab="retiro.info-section.span2">Local</sef-text></h3>
+      <p style="font-size:.92rem;color:var(--gray-500);line-height:1.7;" data-seflab-list="retiro.info-section.list2">
+        <strong style="color:var(--black);" data-seflab-item data-seflab-field="text">Hotel Bandeirantes</strong><br>
         Barra do Sul, Santa Catarina<br><br>
-        <strong style="color:var(--black);">15 e 16 de Agosto de 2026</strong>
+        <strong style="color:var(--black);" data-seflab-item data-seflab-field="text">15 e 16 de Agosto de 2026</strong>
       </p>
     </div>
 
     <div class="info-card">
-      <h3><i class="fa-solid fa-phone"></i> Contato</h3>
+      <h3><i class="fa-solid fa-phone"></i> <sef-text data-seflab="retiro.info-section.span3">Contato</sef-text></h3>
       <p style="font-size:.92rem;color:var(--gray-500);line-height:1.7;">
-        Dúvidas? Entre em contato diretamente:<br><br>
-        <a href="tel:+5547996531451" style="color:var(--gold);font-weight:600;font-size:1rem;">
-          <i class="fa-brands fa-whatsapp"></i> (47) 99653-1451
+        <sef-text data-seflab="retiro.info-section.span4">Dúvidas? Entre em contato diretamente:</sef-text><br><br>
+        <a href="tel:+5547996531451" style="color:var(--gold);font-weight:600;font-size:1rem;" data-seflab-href="retiro.info-section.link1">
+          <i class="fa-brands fa-whatsapp"></i> <sef-text data-seflab="retiro.info-section.a1">(47) 99653-1451</sef-text>
         </a>
       </p>
     </div>

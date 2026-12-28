@@ -311,6 +311,8 @@
     }
     .reg-support a { color: var(--green); font-weight: 600; }
   </style>
+  <!-- Seflab: the editable text, photos and links on this page come from Fome de Amor's Seflab account (Website page) -->
+  <script src="https://app.seflab.com/sef.js" data-site="fome-de-amor" defer></script>
 </head>
 <body>
 
@@ -322,97 +324,97 @@
     <a href="/" class="nav-back"><i class="fa-solid fa-arrow-left"></i> Voltar ao site</a>
   </nav>
 
-  <section class="hero">
+  <section class="hero" data-seflab-section="runday.s1">
     <div class="hero-content">
       <img class="runday-logo-img" src="runday-logo.svg" alt="Fome de Amor RUNDAY — Um dia de solidariedade" />
 
-      <p class="hero-percurso-label">Percurso</p>
-      <div class="hero-percurso">
-        <span>4K</span><span class="sep">|</span><span>8K</span><span class="sep">|</span><span>KIDS</span>
+      <p class="hero-percurso-label" data-seflab="runday.s1.p1">Percurso</p>
+      <div class="hero-percurso" data-seflab-list="runday.s1.list1">
+        <span data-seflab-item data-seflab-field="text">4K</span><span class="sep" data-seflab-item data-seflab-field="text">|</span><span data-seflab-item data-seflab-field="text">8K</span><span class="sep" data-seflab-item data-seflab-field="text">|</span><span data-seflab-item data-seflab-field="text">KIDS</span>
       </div>
 
-      <div class="info-chips">
-        <div class="info-chip">
+      <div class="info-chips" data-seflab-list="runday.s1.list2">
+        <div class="info-chip" data-seflab-item>
           <i class="fa-solid fa-calendar-days"></i>
-          <div class="label">Data</div>
-          <div class="value">28/02/2027</div>
+          <div class="label" data-seflab-field="label">Data</div>
+          <div class="value" data-seflab-field="label2">28/02/2027</div>
         </div>
-        <div class="info-chip">
+        <div class="info-chip" data-seflab-item>
           <i class="fa-solid fa-clock"></i>
-          <div class="label">Largada</div>
-          <div class="value">06:30h</div>
+          <div class="label" data-seflab-field="label">Largada</div>
+          <div class="value" data-seflab-field="label2">06:30h</div>
         </div>
-        <div class="info-chip">
+        <div class="info-chip" data-seflab-item>
           <i class="fa-solid fa-location-dot"></i>
-          <div class="label">Local</div>
-          <div class="value">Projeto Fome de Amor</div>
+          <div class="label" data-seflab-field="label">Local</div>
+          <div class="value" data-seflab-field="label2">Projeto Fome de Amor</div>
         </div>
       </div>
 
       <div class="cta-row">
         <a href="#inscricao" class="btn-primary">
-          <i class="fa-solid fa-user-plus"></i> Quero me inscrever
+          <i class="fa-solid fa-user-plus"></i> <sef-text data-seflab="runday.s1.a1">Quero me inscrever</sef-text>
         </a>
-        <a href="#detalhes" class="btn-secondary">
+        <a href="#detalhes" class="btn-secondary" data-seflab="runday.s1.a2">
           Ver detalhes
         </a>
         <a href="/runday/regulamento" class="btn-secondary" target="_blank" rel="noopener">
-          <i class="fa-solid fa-file-lines"></i> Regulamento
+          <i class="fa-solid fa-file-lines"></i> <sef-text data-seflab="runday.s1.a3">Regulamento</sef-text>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="block" id="percurso">
-    <p class="section-label">Percurso</p>
-    <h2 class="section-title">Escolha a sua distância</h2>
-    <div class="percurso-cards">
-      <div class="percurso-card">
-        <div class="km">4K</div>
-        <div class="desc">Para quem quer participar, se desafiar e fazer parte da solidariedade de um jeito leve.</div>
+  <section class="block" id="percurso" data-seflab-section="runday.percurso">
+    <p class="section-label" data-seflab="runday.percurso.p1">Percurso</p>
+    <h2 class="section-title" data-seflab="runday.percurso.h21">Escolha a sua distância</h2>
+    <div class="percurso-cards" data-seflab-list="runday.percurso.list1">
+      <div class="percurso-card" data-seflab-item>
+        <div class="km" data-seflab-field="label">4K</div>
+        <div class="desc" data-seflab-field="label2">Para quem quer participar, se desafiar e fazer parte da solidariedade de um jeito leve.</div>
       </div>
-      <div class="percurso-card">
-        <div class="km">8K</div>
-        <div class="desc">Para os corredores que buscam um percurso mais longo e desafiador.</div>
+      <div class="percurso-card" data-seflab-item>
+        <div class="km" data-seflab-field="label">8K</div>
+        <div class="desc" data-seflab-field="label2">Para os corredores que buscam um percurso mais longo e desafiador.</div>
       </div>
-      <div class="percurso-card">
-        <div class="km">KIDS</div>
-        <div class="desc">Percurso especial para a criançada correr, brincar e participar também.</div>
+      <div class="percurso-card" data-seflab-item>
+        <div class="km" data-seflab-field="label">KIDS</div>
+        <div class="desc" data-seflab-field="label2">Percurso especial para a criançada correr, brincar e participar também.</div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="detalhes">
-    <p class="section-label">Informações</p>
-    <h2 class="section-title">Tudo que você precisa saber</h2>
-    <div class="details-grid">
-      <div class="detail-card">
+  <section class="block" id="detalhes" data-seflab-section="runday.detalhes">
+    <p class="section-label" data-seflab="runday.detalhes.p1">Informações</p>
+    <h2 class="section-title" data-seflab="runday.detalhes.h21">Tudo que você precisa saber</h2>
+    <div class="details-grid" data-seflab-list="runday.detalhes.list1">
+      <div class="detail-card" data-seflab-item>
         <i class="fa-solid fa-calendar-days"></i>
-        <h3>Data</h3>
-        <p>28 de fevereiro de 2027<small>Domingo</small></p>
+        <h3 data-seflab-field="title">Data</h3>
+        <p data-seflab-field="text">28 de fevereiro de 2027<small>Domingo</small></p>
       </div>
-      <div class="detail-card">
+      <div class="detail-card" data-seflab-item>
         <i class="fa-solid fa-flag-checkered"></i>
-        <h3>Largada</h3>
-        <p>06:30h<small>Chegue com antecedência para retirada do kit</small></p>
+        <h3 data-seflab-field="title">Largada</h3>
+        <p data-seflab-field="text">06:30h<small>Chegue com antecedência para retirada do kit</small></p>
       </div>
-      <div class="detail-card">
+      <div class="detail-card" data-seflab-item>
         <i class="fa-solid fa-location-dot"></i>
-        <h3>Local</h3>
-        <p>Projeto Fome de Amor<small>Guaramirim / SC</small></p>
+        <h3 data-seflab-field="title">Local</h3>
+        <p data-seflab-field="text">Projeto Fome de Amor<small>Guaramirim / SC</small></p>
       </div>
-      <div class="detail-card">
+      <div class="detail-card" data-seflab-item>
         <i class="fa-solid fa-person-running"></i>
-        <h3>Percursos</h3>
-        <p>4K, 8K e Kids<small>Para todas as idades e níveis</small></p>
+        <h3 data-seflab-field="title">Percursos</h3>
+        <p data-seflab-field="text">4K, 8K e Kids<small>Para todas as idades e níveis</small></p>
       </div>
     </div>
   </section>
 
-  <section class="block" id="sobre">
-    <p class="section-label">Sobre o evento</p>
-    <h2 class="section-title">Correr por uma causa</h2>
-    <p class="about-text">
+  <section class="block" id="sobre" data-seflab-section="runday.sobre">
+    <p class="section-label" data-seflab="runday.sobre.p1">Sobre o evento</p>
+    <h2 class="section-title" data-seflab="runday.sobre.h21">Correr por uma causa</h2>
+    <p class="about-text" data-seflab="runday.sobre.p2">
       O Fome de Amor RUN DAY é mais do que uma corrida — é um dia de solidariedade. Toda a mobilização
       em torno do evento ajuda a sustentar os projetos sociais do Fome de Amor, levando alimento,
       cuidado e esperança para quem mais precisa. Participe correndo, levando a família, ou apoiando
@@ -420,52 +422,52 @@
     </p>
     <div class="cta-row" style="margin-top:2.5rem;">
       <a href="#inscricao" class="btn-primary">
-        <i class="fa-solid fa-user-plus"></i> Fazer minha inscrição
+        <i class="fa-solid fa-user-plus"></i> <sef-text data-seflab="runday.sobre.a1">Fazer minha inscrição</sef-text>
       </a>
     </div>
   </section>
 
-  <section class="block" id="assessorias">
-    <p class="section-label">Assessorias e grupos de corrida</p>
-    <h2 class="section-title">Traga sua assessoria para a RUN DAY</h2>
+  <section class="block" id="assessorias" data-seflab-section="runday.assessorias">
+    <p class="section-label" data-seflab="runday.assessorias.p1">Assessorias e grupos de corrida</p>
+    <h2 class="section-title" data-seflab="runday.assessorias.h21">Traga sua assessoria para a RUN DAY</h2>
 
-    <div class="ass-benefits">
-      <div class="ass-benefit">
+    <div class="ass-benefits" data-seflab-list="runday.assessorias.list1">
+      <div class="ass-benefit" data-seflab-item>
         <i class="fa-solid fa-percent"></i>
-        <strong>10% de desconto</strong>
-        <span>para todos os atletas que se inscreverem com o código da sua assessoria</span>
+        <strong data-seflab-field="label">10% de desconto</strong>
+        <span data-seflab-field="label2">para todos os atletas que se inscreverem com o código da sua assessoria</span>
       </div>
-      <div class="ass-benefit">
+      <div class="ass-benefit" data-seflab-item>
         <i class="fa-solid fa-trophy"></i>
-        <strong>Premiação</strong>
-        <span>para os 3 maiores grupos inscritos na prova</span>
+        <strong data-seflab-field="label">Premiação</strong>
+        <span data-seflab-field="label2">para os 3 maiores grupos inscritos na prova</span>
       </div>
-      <div class="ass-benefit">
+      <div class="ass-benefit" data-seflab-item>
         <i class="fa-solid fa-link"></i>
-        <strong>Link exclusivo</strong>
-        <span>um link e um código só da sua assessoria para compartilhar com o grupo</span>
+        <strong data-seflab-field="label">Link exclusivo</strong>
+        <span data-seflab-field="label2">um link e um código só da sua assessoria para compartilhar com o grupo</span>
       </div>
     </div>
 
-    <ol class="ass-steps">
-      <li>Fale com a organização pelo WhatsApp.</li>
-      <li>Você recebe o link e o código da sua assessoria.</li>
-      <li>Seus atletas se inscrevem pelo link e ganham 10% de desconto.</li>
-      <li>A cada 15 inscritos pagos, enviamos um código de cortesia.</li>
+    <ol class="ass-steps" data-seflab-list="runday.assessorias.list2">
+      <li data-seflab-item data-seflab-field="text">Fale com a organização pelo WhatsApp.</li>
+      <li data-seflab-item data-seflab-field="text">Você recebe o link e o código da sua assessoria.</li>
+      <li data-seflab-item data-seflab-field="text">Seus atletas se inscrevem pelo link e ganham 10% de desconto.</li>
+      <li data-seflab-item data-seflab-field="text">A cada 15 inscritos pagos, enviamos um código de cortesia.</li>
     </ol>
 
     <div class="ass-cta">
       <a class="btn-primary" target="_blank" rel="noopener"
-         href="https://wa.me/5547999955258?text=Ol%C3%A1!%20Sou%20da%20assessoria%20____%20e%20quero%20inscrever%20meu%20grupo%20na%202%C2%AA%20Corrida%20Fome%20de%20Amor%20RUN%20DAY.">
-        <i class="fa-brands fa-whatsapp"></i> Falar com a organização
+         href="https://wa.me/5547999955258?text=Ol%C3%A1!%20Sou%20da%20assessoria%20____%20e%20quero%20inscrever%20meu%20grupo%20na%202%C2%AA%20Corrida%20Fome%20de%20Amor%20RUN%20DAY." data-seflab-href="runday.assessorias.link1">
+        <i class="fa-brands fa-whatsapp"></i> <sef-text data-seflab="runday.assessorias.a1">Falar com a organização</sef-text>
       </a>
-      <small>Já tem o código? Informe no campo “Código de desconto” na <a href="#inscricao">inscrição abaixo</a>.</small>
+      <small><sef-text data-seflab="runday.assessorias.span1">Já tem o código? Informe no campo “Código de desconto” na</sef-text> <a href="#inscricao" data-seflab="runday.assessorias.a2">inscrição abaixo</a><sef-text data-seflab="runday.assessorias.span2">.</sef-text></small>
     </div>
   </section>
 
-  <section class="block" id="inscricao">
-    <p class="section-label">Inscrição</p>
-    <h2 class="section-title">Garanta sua vaga</h2>
+  <section class="block" id="inscricao" data-seflab-section="runday.inscricao">
+    <p class="section-label" data-seflab="runday.inscricao.p1">Inscrição</p>
+    <h2 class="section-title" data-seflab="runday.inscricao.h21">Garanta sua vaga</h2>
 
     <form class="reg-card" id="regForm" novalidate>
       <div class="reg-grid">
