@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "site": "Projeto Fome de Amor",
+  "pages": [
+    {
+      "id": "home",
+      "label": "Início",
+      "path": "/",
+      "sections": [
+        {
+          "id": "hero",
+          "label": "Banner",
+          "icon": "home",
+          "fields": [
+            {
+              "key": "home.hero.place",
+              "label": "Cidade",
+              "type": "text",
+              "default": "Guaramirim · SC · Brasil"
+            },
+            {
+              "key": "home.hero.motto",
+              "label": "Lema",
+              "type": "text",
+              "default": "Servindo em Amor"
+            }
+          ]
+        },
+        {
+          "id": "about",
+          "label": "Quem Somos",
+          "icon": "users",
+          "fields": [
+            {
+              "key": "home.about.title",
+              "label": "Título",
+              "type": "text",
+              "default": "Quem Somos"
+            },
+            {
+              "key": "home.about.text1",
+              "label": "Texto 1",
+              "type": "textarea",
+              "default": "O Projeto Fome de Amor é uma organização cristã sem fins lucrativos com CNPJ ativo, fundada em Guaramirim, Santa Catarina. Com bases no Rio Grande do Sul, Santa Catarina e Belém do Pará, somos movidos pela fé e pelo chamado de cuidar dos mais vulneráveis — especialmente crianças — com amor genuíno, cuidado e oportunidades reais de transformação."
+            },
+            {
+              "key": "home.about.text2",
+              "label": "Texto 2",
+              "type": "textarea",
+              "default": "Nossa missão é vivida a partir da fé que age: acreditamos que amar ao próximo não é opcional — é obediência. Por isso, Servindo em Amor não é apenas nosso lema. É nossa forma de viver o Evangelho todos os dias, nas ruas, nas escolas e nas comunidades onde atuamos."
+            },
+            {
+              "key": "home.about.verse",
+              "label": "Versículo",
+              "type": "textarea",
+              "default": "“A religião pura e imaculada diante de nosso Deus e Pai é esta: cuidar dos órfãos e das viúvas em sua tribulação.”"
+            },
+            {
+              "key": "home.about.verseref",
+              "label": "Referência do versículo",
+              "type": "text",
+              "default": "— Tiago 1:27"
+            },
+            {
+              "key": "home.about.stat1",
+              "label": "Número 1",
+              "type": "text",
+              "default": "200+"
+            },
+            {
+              "key": "home.about.stat1label",
+              "label": "Legenda 1",
+              "type": "textarea",
+              "default": "Voluntários\nAtivos"
+            },
+            {
+              "key": "home.about.stat2",
+              "label": "Número 2",
+              "type": "text",
+              "default": "3"
+            },
+            {
+              "key": "home.about.stat2label",
+              "label": "Legenda 2",
+              "type": "textarea",
+              "default": "Estados\nAlcançados"
+            },
+            {
+              "key": "home.about.stat3",
+              "label": "Número 3",
+              "type": "text",
+              "default": "7"
+            },
+            {
+              "key": "home.about.stat3label",
+              "label": "Legenda 3",
+              "type": "textarea",
+              "default": "Projetos\nSociais"
+            }
+          ]
+        },
+        {
+          "id": "main",
+          "label": "Evento principal",
+          "icon": "star",
+          "fields": [
+            {
+              "key": "home.main.badge",
+              "label": "Selo",
+              "type": "text",
+              "default": "🎯 EVENTO PRINCIPAL — AGOSTO 2026"
+            },
+            {
+              "key": "home.main.title",
+              "label": "Nome do evento",
+              "type": "text",
+              "default": "Desfrute"
+            },
+            {
+              "key": "home.main.quote",
+              "label": "Frase",
+              "type": "text",
+              "default": "“Desfrute a vida com a mulher a quem você ama.” — Ec 9:9"
+            },
+            {
+              "key": "home.main.date",
+              "label": "Data",
+              "type": "text",
+              "default": "15-16"
+            },
+            {
+              "key": "home.main.datenote",
+              "label": "Mês / detalhe da data",
+              "type": "text",
+              "default": "Agosto — Fim de Semana"
+            },
+            {
+              "key": "home.main.place",
+              "label": "Local",
+              "type": "text",
+              "default": "Hotel Bandeirantes"
+            },
+            {
+              "key": "home.main.price",
+              "label": "Valor",
+              "type": "text",
+              "default": "R$ 650"
+            },
+            {
+              "key": "home.main.pricenote",
+              "label": "Valor por",
+              "type": "text",
+              "default": "Por Casal"
+            },
+            {
+              "key": "home.main.includes",
+              "label": "O que inclui",
+              "type": "text",
+              "default": "Hospedagem + Alimentação"
+            },
+            {
+              "key": "home.main.photo",
+              "label": "Foto",
+              "type": "image",
+              "default": "https://fomedeamor.com.br/retiro-casais-2026.jpg",
+              "hint": "Foto horizontal funciona melhor."
+            },
+            {
+              "key": "home.main.button",
+              "label": "Texto do botão",
+              "type": "text",
+              "default": "Garantir Minha Vaga Agora"
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "label": "Próximo evento",
+          "icon": "calendar",
+          "fields": [
+            {
+              "key": "home.next.title",
+              "label": "Nome do evento",
+              "type": "text",
+              "default": "Feijoada Solidária"
+            },
+            {
+              "key": "home.next.date",
+              "label": "Data e horário",
+              "type": "text",
+              "default": "08 de Agosto (Sábado) • 11:30h"
+            },
+            {
+              "key": "home.next.place",
+              "label": "Local",
+              "type": "text",
+              "default": "Sede — Rua Natal Deretti, Nova Esperança, Guaramirim/SC"
+            },
+            {
+              "key": "home.next.price",
+              "label": "Valor",
+              "type": "text",
+              "default": "R$ 40,00 • Retirada ou consumo no local"
+            },
+            {
+              "key": "home.next.photo",
+              "label": "Foto",
+              "type": "image",
+              "default": "https://fomedeamor.com.br/feijoada-solidaria-2026.jpg",
+              "hint": "Foto horizontal funciona melhor."
+            }
+          ]
+        },
+        {
+          "id": "homes",
+          "label": "De Casa em Casa",
+          "icon": "home",
+          "fields": [
+            {
+              "key": "home.homes.text",
+              "label": "Quando",
+              "type": "text",
+              "default": "Pequenos grupos nos lares  •  Toda terça 19h30"
+            }
+          ]
+        },
+        {
+          "id": "give",
+          "label": "Doação",
+          "icon": "heart",
+          "fields": [
+            {
+              "key": "home.give.text",
+              "label": "Texto",
+              "type": "textarea",
+              "default": "Sua doação sustenta crianças, famílias e sonhos. Todo valor importa — e cada real investido aqui se torna alimento, educação e esperança."
+            },
+            {
+              "key": "home.give.point1",
+              "label": "Ponto 1",
+              "type": "text",
+              "default": "Organização com CNPJ ativo e transparência total"
+            },
+            {
+              "key": "home.give.point2",
+              "label": "Ponto 2",
+              "type": "text",
+              "default": "Recursos aplicados diretamente nos projetos"
+            },
+            {
+              "key": "home.give.point3",
+              "label": "Ponto 3",
+              "type": "text",
+              "default": "Impacto real em Guaramirim e mais 2 estados"
+            },
+            {
+              "key": "home.give.pix",
+              "label": "Chave PIX (CNPJ)",
+              "type": "text",
+              "default": "22.064.266/0001-30"
+            }
+          ]
+        },
+        {
+          "id": "contact",
+          "label": "Contato",
+          "icon": "phone",
+          "fields": [
+            {
+              "key": "home.contact.address",
+              "label": "Endereço",
+              "type": "textarea",
+              "default": "Rua Natal Deretti, Nova Esperança\nGuaramirim — SC"
+            },
+            {
+              "key": "home.contact.phonelink",
+              "label": "Link do telefone",
+              "type": "link",
+              "default": "tel:+5547999955258",
+              "hint": "Começa com tel:+55, só números. Ex.: tel:+5547999955258"
+            },
+            {
+              "key": "home.contact.phone",
+              "label": "Telefone (como aparece)",
+              "type": "text",
+              "default": "(47) 99995-5258"
+            },
+            {
+              "key": "home.contact.instagram",
+              "label": "Instagram (como aparece)",
+              "type": "text",
+              "default": "@fomedeamor"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
