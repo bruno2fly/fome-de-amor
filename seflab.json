@@ -408,18 +408,6 @@
               "label": "Link: (47) 99995-5258",
               "type": "link",
               "default": "tel:4799995258"
-            },
-            {
-              "key": "home.agenda.div3",
-              "label": "Texto curto 3",
-              "type": "text",
-              "default": "De Casa em Casa"
-            },
-            {
-              "key": "home.agenda.a2",
-              "label": "Botão: Encontrar meu grupo",
-              "type": "text",
-              "default": "Encontrar meu grupo"
             }
           ]
         },
@@ -429,7 +417,8 @@
           "icon": "calendar",
           "key": "home.events",
           "feed": "events",
-          "fields": []
+          "fields": [],
+          "hideable": true
         },
         {
           "id": "main",
@@ -553,13 +542,26 @@
           "icon": "home",
           "fields": [
             {
+              "key": "home.agenda.div3",
+              "label": "Título",
+              "type": "text",
+              "default": "De Casa em Casa"
+            },
+            {
               "key": "home.homes.text",
               "label": "Quando",
               "type": "text",
               "default": "Pequenos grupos nos lares  •  Toda terça 19h30"
+            },
+            {
+              "key": "home.agenda.a2",
+              "label": "Texto do botão",
+              "type": "text",
+              "default": "Encontrar meu grupo"
             }
           ],
-          "key": "home.homes"
+          "key": "home.homes",
+          "hideable": true
         },
         {
           "id": "doacao",
